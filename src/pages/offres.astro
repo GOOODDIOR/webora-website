@@ -1,0 +1,262 @@
+---
+import { Info, CheckCircle2 } from 'lucide-astro';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCard from '../components/PricingCard.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+import { OFFERS, COMPARISON_ROWS, EXCLUDED_OPTIONS } from '../data/offers';
+import { FAQ_ITEMS } from '../data/faq';
+
+const pricingFaq = FAQ_ITEMS.filter((item) => item.category === 'tarifs' || item.category === 'propriete' || item.category === 'processus');
+---
+
+<BaseLayout
+  title="Nos offres & tarifs | WEBORA — Formules dès 39 900 FCFA"
+  description="Comparez les formules WEBORA START (39 900 FCFA), WEBORA BUSINESS (69 900 FCFA) et WEBORA PREMIUM (119 900 FCFA). Tarifs transparents, délais cibles et options sur devis."
+  canonicalPath="/offres"
+>
+  <!-- En-tête éditorial + assistant interactif d'orientation -->
+  <section class="bg-white pt-12 pb-14 lg:pt-18 lg:pb-16 border-b border-border">
+    <div class="container-editorial space-y-10">
+      <div class="max-w-3xl space-y-4">
+        <p class="eyebrow text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Tarification transparente</span>
+        </p>
+        <h1 class="font-display text-4xl font-extrabold leading-[1.08] text-navy sm:text-5xl">
+          Des formules claires pour lancer votre site sans surprise.
+        </h1>
+        <p class="text-base leading-relaxed text-muted sm:text-lg">
+          Chaque formule répond à un niveau précis de besoin : lancer une première vitrine
+          efficace, développer votre crédibilité commerciale ou déployer un site bilingue avec
+          catalogue détaillé.
+        </p>
+      </div>
+
+      <!-- Sélecteur interactif de besoin -->
+      <div class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-purple">
+              Assistant rapide
+            </p>
+            <p class="mt-1 font-display text-base font-bold text-navy">
+              Quel est votre objectif prioritaire ? Cliquez pour mettre la formule adaptée en évidence :
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5" role="group" aria-label="Choisir votre objectif">
+            <button
+              type="button"
+              data-recommend-offer="start"
+              aria-pressed="false"
+              class="offer-helper-btn rounded-lg border border-border bg-white px-4 py-2 text-xs font-semibold text-navy transition-all hover:border-purple hover:text-purple cursor-pointer"
+            >
+              Présence rapide en 1 page
+            </button>
+            <button
+              type="button"
+              data-recommend-offer="business"
+              aria-pressed="true"
+              class="offer-helper-btn rounded-lg border border-purple bg-purple px-4 py-2 text-xs font-semibold text-white transition-all cursor-pointer"
+            >
+              Vitrine complète &amp; formulaire
+            </button>
+            <button
+              type="button"
+              data-recommend-offer="premium"
+              aria-pressed="false"
+              class="offer-helper-btn rounded-lg border border-border bg-white px-4 py-2 text-xs font-semibold text-navy transition-all hover:border-purple hover:text-purple cursor-pointer"
+            >
+              Catalogue détaillé &amp; bilingue FR/EN
+            </button>
+          </div>
+        </div>
+        <p id="offer-helper-result" class="mt-3 text-xs font-medium text-muted">
+          Recommandation actuelle : <strong class="text-navy">WEBORA BUSINESS (69 900 FCFA)</strong> — idéale pour présenter vos services en détail, intégrer une FAQ et capter des demandes par formulaire et WhatsApp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cartes des 3 formules complètes -->
+  <section class="bg-surface py-16 lg:py-22 border-b border-border">
+    <div class="container-editorial">
+      <div class="grid gap-7 lg:grid-cols-3 lg:items-stretch">
+        {OFFERS.map((offer) => (
+          <PricingCard offer={offer} mode="full" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tableau comparatif détaillé -->
+  <section class="bg-white py-16 lg:py-24">
+    <div class="container-editorial">
+      <div class="max-w-2xl space-y-3 mb-10" data-reveal>
+        <p class="eyebrow text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Comparatif ligne par ligne</span>
+        </p>
+        <h2 class="font-display text-3xl font-extrabold text-navy">
+          Ce qui distingue chaque formule.
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-border" data-reveal>
+        <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-border bg-surface">
+              <th scope="col" class="px-5 py-4 font-display font-bold text-navy w-1/4">
+                Critère
+              </th>
+              <th scope="col" class="px-5 py-4 font-display font-bold text-navy w-1/4">
+                WEBORA START
+                <span class="block text-xs font-normal text-subtle">39 900 FCFA</span>
+              </th>
+              <th scope="col" class="px-5 py-4 font-display font-bold text-purple bg-lavender/60 w-1/4">
+                WEBORA BUSINESS
+                <span class="block text-xs font-medium text-navy">69 900 FCFA · Recommandée</span>
+              </th>
+              <th scope="col" class="px-5 py-4 font-display font-bold text-navy w-1/4">
+                WEBORA PREMIUM
+                <span class="block text-xs font-normal text-subtle">119 900 FCFA</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {COMPARISON_ROWS.map((row) => (
+              <tr class="hover:bg-surface/50 transition-colors">
+                <th scope="row" class="px-5 py-4 font-semibold text-navy">
+                  {row.criterion}
+                </th>
+                <td class="px-5 py-4 text-muted">{row.start}</td>
+                <td class="px-5 py-4 font-medium text-navy bg-lavender/25">{row.business}</td>
+                <td class="px-5 py-4 text-muted">{row.premium}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Éléments non inclus présentés avec transparence -->
+  <section class="bg-navy py-16 lg:py-24 text-white">
+    <div class="container-editorial">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4 space-y-4" data-reveal>
+          <p class="eyebrow text-gold">
+            <span class="eyebrow-bar !bg-gold" aria-hidden="true"></span>
+            <span>Engagement de clarté</span>
+          </p>
+          <h2 class="font-display text-3xl font-extrabold leading-tight">
+            Ce qui n’est pas inclus dans les forfaits de base.
+          </h2>
+          <p class="text-sm leading-relaxed text-white/75">
+            WEBORA ne présente jamais une prestation externe payante comme incluse. Les éléments
+            ci-contre dépendent de fournisseurs tiers ou d’un besoin spécifique : ils peuvent être
+            organisés séparément sur devis clair.
+          </p>
+          <div class="flex items-start gap-2.5 rounded-lg border border-white/15 bg-white/5 p-4 text-xs text-white/80">
+            <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+            <span>
+              Vos noms de domaine, accès principaux et comptes restent enregistrés à votre nom et
+              sous votre contrôle.
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 grid gap-4 sm:grid-cols-2">
+          {EXCLUDED_OPTIONS.map((opt) => (
+            <div class="rounded-xl border border-white/15 bg-navy-soft p-5" data-reveal>
+              <div class="flex items-start gap-2.5">
+                <Info class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                <div>
+                  <h3 class="font-display text-base font-bold text-white">{opt.title}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-white/70">{opt.description}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions fréquentes sur les tarifs -->
+  <section class="bg-white py-16 lg:py-22">
+    <div class="container-editorial grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4 space-y-3" data-reveal>
+        <p class="eyebrow text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Précisions tarifaires</span>
+        </p>
+        <h2 class="font-display text-2xl font-extrabold text-navy sm:text-3xl">
+          Questions fréquentes sur les offres.
+        </h2>
+      </div>
+      <div class="lg:col-span-8" data-reveal>
+        <FAQ items={pricingFaq} />
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Vous hésitez entre deux formules ?"
+    description="Décrivez votre activité en quelques lignes et recevez une recommandation honnête adaptée à vos objectifs."
+    primaryLabel="Demander un avis personnalisé"
+    primaryHref="/contact"
+    secondaryLabel="Voir des démonstrations"
+    secondaryHref="/realisations"
+  />
+</BaseLayout>
+
+<script>
+  const initOfferHelper = () => {
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-recommend-offer]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-offer-card]');
+    const resultEl = document.getElementById('offer-helper-result');
+
+    const descriptions: Record<string, string> = {
+      start:
+        'Recommandation : <strong class="text-navy">WEBORA START (39 900 FCFA)</strong> — parfaite pour démarrer vite avec une page claire, WhatsApp, appel direct et carte Google Maps.',
+      business:
+        'Recommandation : <strong class="text-navy">WEBORA BUSINESS (69 900 FCFA)</strong> — idéale pour présenter vos services en détail, intégrer une FAQ et capter des demandes par formulaire et WhatsApp.',
+      premium:
+        'Recommandation : <strong class="text-navy">WEBORA PREMIUM (119 900 FCFA)</strong> — adaptée aux hôtels, boutiques à catalogue et structures ayant besoin d’un site bilingue français/anglais.',
+    };
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.recommendOffer;
+        if (!target) return;
+
+        btns.forEach((b) => {
+          const active = b.dataset.recommendOffer === target;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-purple', active);
+          b.classList.toggle('border-purple', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('text-navy', !active);
+        });
+
+        cards.forEach((card) => {
+          const isMatch = card.dataset.offerCard === target;
+          card.classList.toggle('ring-4', isMatch);
+          card.classList.toggle('ring-purple/25', isMatch);
+          card.classList.toggle('opacity-80', !isMatch);
+        });
+
+        if (resultEl && descriptions[target]) {
+          resultEl.innerHTML = descriptions[target];
+        }
+      });
+    });
+  };
+
+  initOfferHelper();
+</script>

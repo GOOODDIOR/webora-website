@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webora.agency/sitemap-index.xml

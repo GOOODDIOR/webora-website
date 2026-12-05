@@ -1,0 +1,109 @@
+---
+import { Check, ArrowUpRight } from 'lucide-astro';
+import type { Offer } from '../data/offers';
+import Button from './Button.astro';
+
+interface Props {
+  offer: Offer;
+  mode?: 'summary' | 'full';
+}
+
+const { offer, mode = 'summary' } = Astro.props;
+const items = mode === 'full' ? offer.features : offer.highlights;
+---
+
+<article
+  id={offer.id}
+  data-offer-card={offer.id}
+  class:list={[
+    'interactive-card relative flex flex-col justify-between rounded-xl p-7 lg:p-8',
+    offer.recommended
+      ? 'border-2 border-purple bg-white shadow-[0_18px_45px_-28px_rgba(86,40,219,0.45)]'
+      : offer.isPremium
+        ? 'border border-navy/20 bg-surface hover:border-navy/60'
+        : 'border border-border bg-white hover:border-purple/50',
+  ]}
+  data-reveal
+>
+  <div>
+    {offer.recommended && (
+      <div class="mb-5 inline-flex w-fit items-center gap-2 rounded-md bg-purple px-3 py-1 text-xs font-semibold tracking-wide text-white">
+        <span>Formule recommandée</span>
+      </div>
+    )}
+    {offer.isPremium && (
+      <div class="mb-5 inline-flex w-fit items-center gap-2 rounded-md bg-navy px-3 py-1 text-xs font-semibold tracking-wide text-gold">
+        <span>Sur-mesure &amp; Bilingue</span>
+      </div>
+    )}
+    {!offer.recommended && !offer.isPremium && (
+      <div class="mb-5 inline-flex w-fit items-center gap-2 rounded-md bg-lavender px-3 py-1 text-xs font-semibold tracking-wide text-navy">
+        <span>Essentiel</span>
+      </div>
+    )}
+
+    <h3 class="font-display text-2xl font-extrabold tracking-tight text-navy">
+      {offer.name}
+    </h3>
+    <p class="mt-1 text-xs font-medium text-subtle">
+      Délai cible : {offer.targetDelay}
+    </p>
+
+    <div class="mt-4 flex items-baseline gap-2 border-b border-border pb-6">
+      <span class="font-display text-3xl font-extrabold tracking-tight text-navy lg:text-4xl">
+        {offer.priceFormatted}
+      </span>
+    </div>
+
+    <p class="mt-5 text-sm font-semibold text-navy">
+      {offer.positioning}
+    </p>
+    <p class="mt-1.5 text-sm leading-relaxed text-muted">
+      {offer.summary}
+    </p>
+
+    {mode === 'full' && offer.inheritedLabel && (
+      <p class="mt-6 text-xs font-semibold uppercase tracking-[0.08em] text-purple">
+        {offer.inheritedLabel}
+      </p>
+    )}
+
+    <ul class:list={['space-y-2.5 text-sm text-navy/90', mode === 'full' && offer.inheritedLabel ? 'mt-3' : 'mt-6']}>
+      {items.map((item) => (
+        <li class="flex items-start gap-2.5">
+          <Check
+            class:list={[
+              'mt-0.5 h-4 w-4 shrink-0',
+              offer.isPremium ? 'text-navy' : 'text-purple',
+            ]}
+            aria-hidden="true"
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+
+    {mode === 'full' && (
+      <div class="mt-6 border-t border-border/80 pt-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
+          Adaptée notamment pour
+        </p>
+        <p class="mt-1.5 text-xs leading-relaxed text-muted">
+          {offer.idealFor.join(' · ')}
+        </p>
+      </div>
+    )}
+  </div>
+
+  <div class="mt-8 pt-2">
+    <Button
+      href={`/contact?formule=${offer.id}`}
+      variant={offer.recommended ? 'primary' : offer.isPremium ? 'dark' : 'ghost'}
+      size="md"
+      class="w-full justify-center"
+    >
+      <span>{offer.ctaLabel}</span>
+      <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+    </Button>
+  </div>
+</article>

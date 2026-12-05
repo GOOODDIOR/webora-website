@@ -1,0 +1,151 @@
+---
+import { Menu, X, ArrowUpRight } from 'lucide-astro';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { getTranslations } from '../i18n/ui';
+
+const t = getTranslations('fr');
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isActive(href: string): boolean {
+  const clean = href.replace(/\/+$/, '') || '/';
+  if (clean === '/') return currentPath === '/';
+  return currentPath === clean || currentPath.startsWith(`${clean}/`);
+}
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur-md transition-shadow duration-200"
+>
+  <div class="container-editorial flex h-18 items-center justify-between gap-6">
+    <a href="/" class="shrink-0" aria-label="WEBORA — Retour à l'accueil">
+      <Logo variant="horizontal" />
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-7">
+      {t.nav.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'group relative py-1 text-[0.92rem] font-medium transition-colors duration-200',
+              active ? 'text-purple font-semibold' : 'text-navy/80 hover:text-navy',
+            ]}
+          >
+            {item.label}
+            <span
+              aria-hidden="true"
+              class:list={[
+                'absolute inset-x-0 -bottom-1 h-0.5 bg-purple origin-left transition-transform duration-250 ease-out',
+                active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+              ]}
+            />
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <Button href="/contact" variant="primary" size="sm">
+        <span>{t.ctaPrimary}</span>
+        <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+      </Button>
+    </div>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex lg:hidden items-center justify-center rounded-lg border border-border p-2.5 text-navy hover:bg-surface transition-colors"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+      aria-label="Ouvrir le menu de navigation"
+    >
+      <Menu id="icon-menu-open" class="h-5 w-5" aria-hidden="true" />
+      <X id="icon-menu-close" class="hidden h-5 w-5" aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div
+    id="mobile-drawer"
+    hidden
+    class="lg:hidden border-t border-border bg-white"
+  >
+    <nav aria-label="Navigation mobile" class="container-editorial flex flex-col py-5">
+      {t.nav.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'flex items-center justify-between border-b border-border/60 py-3.5 text-base font-medium transition-colors',
+              active ? 'text-purple font-semibold' : 'text-navy',
+            ]}
+          >
+            <span>{item.label}</span>
+            <span class="text-xs text-subtle" aria-hidden="true">→</span>
+          </a>
+        );
+      })}
+      <div class="pt-5">
+        <Button href="/contact" variant="primary" size="md" class="w-full justify-center">
+          <span>{t.ctaPrimary}</span>
+          <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+        </Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const initHeader = () => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const openIcon = document.getElementById('icon-menu-open');
+    const closeIcon = document.getElementById('icon-menu-close');
+    const header = document.getElementById('site-header');
+
+    if (toggle && drawer && openIcon && closeIcon) {
+      const setOpen = (isOpen: boolean) => {
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'
+        );
+        drawer.hidden = !isOpen;
+        openIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
+      };
+
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        setOpen(!expanded);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+    }
+
+    if (header) {
+      const onScroll = () => {
+        header.classList.toggle('shadow-sm', window.scrollY > 12);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  };
+
+  initHeader();
+</script>

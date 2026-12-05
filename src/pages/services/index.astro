@@ -1,0 +1,259 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight, Check } from 'lucide-astro';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import CTA from '../../components/CTA.astro';
+
+import { SERVICES, type ServiceCategory } from '../../data/services';
+import { MEDIA } from '../../data/media';
+
+const categories: ServiceCategory[] = [
+  'Conception & Design',
+  'Visibilité & Acquisition',
+  'Infrastructure & Fiabilité',
+  'Contenus & Conversion',
+];
+
+const targetProfiles = [
+  'Petites et moyennes entreprises',
+  'Boutiques et commerces',
+  'Restaurants et établissements alimentaires',
+  'Hôtels et maisons d’hôtes',
+  'Entrepreneurs indépendants',
+  'Prestataires de services',
+  'Entreprises de construction et de maintenance',
+  'Marques de produits et commerces en ligne',
+  'Organisations et professionnels',
+];
+---
+
+<BaseLayout
+  title="Nos services digitaux | WEBORA — Sites web, boutiques, SEO et accompagnement"
+  description="Découvrez l'ensemble des prestations WEBORA : création de sites web, boutiques en ligne, identité visuelle, référencement SEO et local, hébergement, maintenance et rédaction."
+  canonicalPath="/services"
+>
+  <!-- En-tête éditorial -->
+  <section class="bg-white pt-12 pb-16 lg:pt-18 lg:pb-20 border-b border-border">
+    <div class="container-editorial">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Catalogue professionnel</span>
+          </p>
+          <h1 class="font-display text-4xl font-extrabold leading-[1.08] text-navy sm:text-5xl">
+            Des prestations claires pour bâtir et faire vivre votre présence en ligne.
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Chaque service WEBORA répond à un besoin concret de votre entreprise : présenter votre
+            activité, faciliter la prise de contact, organiser vos produits ou sécuriser votre outil
+            digital dans la durée.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-border bg-surface" data-image-reveal>
+            <div class="aspect-[16/10] w-full overflow-hidden">
+              <Image
+                src={MEDIA.creativeWorkspace.src}
+                alt={MEDIA.creativeWorkspace.alt}
+                width={800}
+                height={500}
+                loading="eager"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtres interactifs par domaine -->
+      <div class="mt-10 flex flex-wrap items-center gap-2.5" role="group" aria-label="Filtrer par domaine">
+        <button
+          type="button"
+          data-service-filter="all"
+          aria-pressed="true"
+          class="srv-filter-btn rounded-lg border border-purple bg-purple px-4 py-2 text-xs font-semibold text-white transition-all cursor-pointer"
+        >
+          Tous les domaines
+        </button>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-service-filter={cat}
+            aria-pressed="false"
+            class="srv-filter-btn rounded-lg border border-border bg-surface px-4 py-2 text-xs font-semibold text-navy hover:border-purple hover:text-purple transition-all cursor-pointer"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalogue groupé par catégorie -->
+  <section class="bg-white py-16 lg:py-24">
+    <div class="container-editorial space-y-20">
+      {categories.map((category, catIdx) => {
+        const items = SERVICES.filter((s) => s.category === category);
+        const anchor = category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        return (
+          <div id={anchor} data-service-group={category} class="scroll-mt-24 animate-panel">
+            <div class="flex flex-col gap-3 border-b border-navy/15 pb-5 sm:flex-row sm:items-baseline sm:justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.14em] text-purple">
+                  Domaine 0{catIdx + 1}
+                </span>
+                <h2 class="mt-1 font-display text-2xl font-extrabold text-navy sm:text-3xl">
+                  {category}
+                </h2>
+              </div>
+              <span class="text-xs font-medium text-subtle">
+                {items.length} prestations détaillées
+              </span>
+            </div>
+
+            <div class="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {items.map((service, sIdx) => {
+                const media = MEDIA[service.image];
+                return (
+                  <article
+                    class="group interactive-card relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-white hover:border-purple/60"
+                    data-reveal
+                    data-reveal-delay={String((sIdx % 3) + 1)}
+                  >
+                    <div>
+                      <a href={`/services/${service.slug}`} class="relative block aspect-[16/10] overflow-hidden bg-surface">
+                        <Image
+                          src={media.src}
+                          alt={media.alt}
+                          width={800}
+                          height={500}
+                          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                        />
+                        <span
+                          aria-hidden="true"
+                          class="absolute bottom-0 left-0 h-1 w-0 bg-purple transition-all duration-350 ease-out group-hover:w-full"
+                        />
+                      </a>
+                      <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-navy">
+                          <a href={`/services/${service.slug}`} class="hover:text-purple transition-colors">
+                            {service.title}
+                          </a>
+                        </h3>
+                        <p class="mt-2 text-sm leading-relaxed text-muted">
+                          {service.summary}
+                        </p>
+
+                        <div class="mt-5 border-t border-border/80 pt-4">
+                          <p class="text-[0.72rem] font-bold uppercase tracking-[0.1em] text-subtle">
+                            Livrables principaux
+                          </p>
+                          <ul class="mt-2.5 space-y-1.5 text-xs text-navy/85">
+                            {service.deliverables.slice(0, 3).map((deliv) => (
+                              <li class="flex items-start gap-2">
+                                <Check class="mt-0.5 h-3.5 w-3.5 shrink-0 text-purple" aria-hidden="true" />
+                                <span>{deliv}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-border bg-surface/60 px-6 py-4">
+                      <a
+                        href={`/services/${service.slug}`}
+                        class="inline-flex items-center gap-1.5 text-sm font-semibold text-purple hover:text-navy transition-colors"
+                      >
+                        <span>Voir la fiche complète</span>
+                        <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={`/contact?service=${service.slug}`}
+                        class="text-xs font-semibold text-navy underline-offset-4 hover:underline"
+                      >
+                        Devis
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Publics accompagnés -->
+  <section class="bg-lavender py-16 lg:py-20 border-t border-lavender-deep">
+    <div class="container-editorial">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5 space-y-3" data-reveal>
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Pour qui ?</span>
+          </p>
+          <h2 class="font-display text-2xl font-extrabold text-navy sm:text-3xl">
+            Pensé pour les réalités des entreprises locales et des indépendants.
+          </h2>
+          <p class="text-sm leading-relaxed text-muted">
+            Que vous démarriez avec une petite structure ou que vous pilotiez déjà une PME
+            établie, nos prestations s’adaptent à votre taille et à votre budget.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid gap-3 sm:grid-cols-3" data-reveal>
+          {targetProfiles.map((profile) => (
+            <div class="rounded-lg border border-lavender-deep bg-white px-4 py-3 text-xs font-semibold text-navy">
+              {profile}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Besoin d’un conseil pour choisir vos services ?"
+    description="Expliquez-nous votre activité et nous vous orienterons vers la prestation ou la formule la plus pertinente."
+    primaryLabel="Demander un devis"
+    primaryHref="/contact"
+    secondaryLabel="Comparer nos offres"
+    secondaryHref="/offres"
+  />
+</BaseLayout>
+
+<script>
+  const initServiceFilters = () => {
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-service-filter]');
+    const groups = document.querySelectorAll<HTMLElement>('[data-service-group]');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.serviceFilter || 'all';
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-purple', active);
+          b.classList.toggle('border-purple', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-surface', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('text-navy', !active);
+        });
+
+        groups.forEach((grp) => {
+          const match = selected === 'all' || grp.dataset.serviceGroup === selected;
+          grp.hidden = !match;
+        });
+      });
+    });
+  };
+
+  initServiceFilters();
+</script>

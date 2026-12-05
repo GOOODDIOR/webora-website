@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const contactEmail = SITE_CONFIG.contact.email || 'gooddior113@gmail.com';
+const contactPhone = SITE_CONFIG.contact.whatsappDisplay || '+237 692 64 22 53';
+const phoneHref = `tel:+${SITE_CONFIG.contact.whatsappNumber || '237692642253'}`;
+---
+
+<BaseLayout
+  title="Mentions légales | WEBORA"
+  description="Mentions légales officielles du site WEBORA : éditeur, directeur de publication, hébergement Hostinger, propriété intellectuelle, droit applicable et contact."
+  canonicalPath="/mentions-legales"
+>
+  <section class="bg-white py-16 lg:py-24">
+    <div class="container-editorial max-w-3xl space-y-10">
+      <div class="border-b border-border pb-6 space-y-3">
+        <p class="eyebrow text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Informations réglementaires</span>
+        </p>
+        <h1 class="font-display text-3xl font-extrabold text-navy sm:text-4xl">
+          Mentions légales — WEBORA
+        </h1>
+        <p class="text-xs font-medium text-subtle">
+          Dernière mise à jour : 5 décembre 2026
+        </p>
+      </div>
+
+      <div class="space-y-9 text-sm leading-relaxed text-muted sm:text-base">
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">1. Éditeur du site</h2>
+          <p>Le présent site internet est édité sous la marque commerciale WEBORA.</p>
+          <ul class="space-y-1.5 rounded-xl border border-border bg-surface p-5 text-sm">
+            <li>
+              <strong class="text-navy">Exploitant :</strong> Demefang Goodness (WEBORA)
+            </li>
+            <li>
+              <strong class="text-navy">Nom commercial :</strong> WEBORA
+            </li>
+            <li>
+              <strong class="text-navy">Pays :</strong> République du Cameroun
+            </li>
+            <li>
+              <strong class="text-navy">Téléphone :</strong>{' '}
+              <a href={phoneHref} class="text-purple hover:underline">
+                {contactPhone}
+              </a>
+            </li>
+            <li>
+              <strong class="text-navy">Site internet :</strong> WEBORA
+            </li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">2. Directeur de publication</h2>
+          <p>Le responsable de la publication du présent site est :</p>
+          <div class="rounded-xl border border-border bg-surface p-5 text-sm">
+            <p class="font-display text-base font-bold text-navy">Demefang Goodness</p>
+            <p class="mt-1 text-muted">Fonction : Fondateur et directeur général.</p>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">3. Hébergement du site</h2>
+          <p>Le site internet WEBORA est hébergé par :</p>
+          <ul class="space-y-1.5 rounded-xl border border-border bg-surface p-5 text-sm">
+            <li>
+              <strong class="text-navy">Nom de l’hébergeur :</strong> Hostinger
+            </li>
+            <li>
+              <strong class="text-navy">Adresse :</strong> HOSTINGER INTERNATIONAL LTD, 61 Lordou
+              Vironos Street, 6023 Larnaca, Chypre
+            </li>
+            <li>
+              <strong class="text-navy">Site internet :</strong>{' '}
+              <a
+                href="https://www.hostinger.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-purple hover:underline"
+              >
+                https://www.hostinger.com
+              </a>
+            </li>
+            <li>
+              <strong class="text-navy">Contact :</strong>{' '}
+              <a href="mailto:support@hostinger.com" class="text-purple hover:underline">
+                support@hostinger.com
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">4. Activités de WEBORA</h2>
+          <p>WEBORA propose des prestations de services numériques, notamment :</p>
+          <ul class="list-disc space-y-1.5 pl-5">
+            <li>Conception et développement de sites internet.</li>
+            <li>Création de boutiques en ligne.</li>
+            <li>Conception d’identités visuelles et de supports graphiques.</li>
+            <li>Référencement naturel et visibilité locale.</li>
+            <li>Hébergement, gestion de noms de domaine et services associés.</li>
+            <li>Création de contenus numériques.</li>
+            <li>Maintenance et assistance technique.</li>
+            <li>Intégration d’outils de communication et de réservation.</li>
+            <li>Accompagnement et conseil en présence numérique.</li>
+          </ul>
+          <p>
+            Les caractéristiques, tarifs, délais et conditions de réalisation de chaque prestation
+            sont précisés dans les offres commerciales et les documents contractuels applicables.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">5. Propriété intellectuelle</h2>
+          <p>
+            L’ensemble des éléments originaux composant le présent site, notamment le logo WEBORA,
+            les éléments graphiques, les textes, les mises en page, les créations visuelles et les
+            éléments de conception, sont protégés par les règles applicables en matière de propriété
+            intellectuelle.
+          </p>
+          <p>
+            Sauf autorisation préalable ou disposition contraire, toute reproduction, représentation,
+            adaptation, distribution ou exploitation commerciale de ces éléments est interdite.
+          </p>
+          <p>
+            Les éléments appartenant à des tiers restent soumis aux droits de leurs titulaires
+            respectifs.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">6. Responsabilité</h2>
+          <p>
+            WEBORA s’efforce de fournir des informations exactes et actualisées sur son site.
+            Toutefois, l’éditeur ne garantit pas que l’ensemble des informations publiées soit
+            exempt d’erreurs ou disponible en permanence.
+          </p>
+          <p>
+            Les informations commerciales présentées sur le site ne remplacent pas un devis ou un
+            accord contractuel précisant les modalités définitives d’une prestation.
+          </p>
+          <p>
+            WEBORA ne garantit notamment aucun classement particulier dans les moteurs de recherche
+            ni un volume déterminé de visiteurs ou de clients.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">7. Liens externes</h2>
+          <p>
+            Le site peut contenir des liens vers des services et plateformes externes. WEBORA ne
+            contrôle pas nécessairement le contenu, les politiques de confidentialité ou les
+            pratiques de ces plateformes et ne saurait être tenue responsable de leurs contenus ou
+            de leur disponibilité.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">8. Données personnelles</h2>
+          <p>
+            Les informations personnelles collectées dans le cadre de l’utilisation du site sont
+            traitées conformément aux dispositions applicables en matière de protection des données
+            personnelles au Cameroun.
+          </p>
+          <p>
+            Les modalités de collecte, d’utilisation, de conservation et de protection de ces
+            informations sont détaillées dans notre{' '}
+            <a href="/politique-confidentialite" class="text-purple hover:underline font-medium">
+              Politique de confidentialité
+            </a>
+            .
+          </p>
+          <p>
+            Pour toute demande relative aux données personnelles, veuillez utiliser les coordonnées
+            professionnelles indiquées dans les présentes mentions légales.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">9. Droit applicable</h2>
+          <p>
+            Les présentes mentions légales sont soumises au droit applicable en République du
+            Cameroun. Tout différend relatif à leur interprétation ou à leur application relève des
+            juridictions compétentes conformément aux règles applicables.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-navy">10. Contact</h2>
+          <p>Pour toute question concernant le site ou les activités de WEBORA :</p>
+          <ul class="space-y-1.5 rounded-xl border border-border bg-surface p-5 text-sm">
+            <li>
+              <strong class="text-navy">E-mail :</strong>{' '}
+              <a href={`mailto:${contactEmail}`} class="text-purple hover:underline">
+                {contactEmail}
+              </a>
+            </li>
+            <li>
+              <strong class="text-navy">Téléphone / WhatsApp :</strong>{' '}
+              <a href={phoneHref} class="text-purple hover:underline">
+                {contactPhone}
+              </a>
+            </li>
+            <li>
+              <strong class="text-navy">Adresse :</strong> Non disponible
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

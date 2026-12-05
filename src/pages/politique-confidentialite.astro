@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="Politique de confidentialité | WEBORA"
+  description="Comment WEBORA recueille, utilise et protège les informations transmises via le formulaire de contact."
+  canonicalPath="/politique-confidentialite"
+>
+  <section class="bg-white py-16 lg:py-24">
+    <div class="container-editorial max-w-3xl space-y-10">
+      <div class="border-b border-border pb-6">
+        <p class="eyebrow text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Données personnelles</span>
+        </p>
+        <h1 class="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">
+          Politique de confidentialité
+        </h1>
+      </div>
+
+      <div class="space-y-8 text-sm leading-relaxed text-muted sm:text-base">
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-bold text-navy">1. Données collectées</h2>
+          <p>
+            Lorsque vous remplissez une demande de projet sur la page Contact, vous fournissez
+            volontairement votre nom, le nom de votre entreprise, votre adresse e-mail, votre
+            numéro de téléphone/WhatsApp, votre secteur d’activité et la description de votre
+            besoin.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-bold text-navy">2. Finalité d’utilisation</h2>
+          <p>
+            Ces informations sont utilisées exclusivement pour étudier votre projet, préparer votre
+            devis et assurer les échanges commerciaux liés à votre demande. WEBORA ne vend, ne loue
+            et ne cède jamais vos données à des tiers à des fins publicitaires.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-bold text-navy">3. Mesure d’audience et traceurs</h2>
+          <p>
+            Ce site privilégie la sobriété et le respect de la vie privée. Lorsqu’un outil
+            analytique (tel que Google Analytics) est déployé sur le site de WEBORA ou celui d’un
+            client dans le cadre des formules BUSINESS ou PREMIUM, sa mise en place s’effectue sous
+            réserve des paramètres de confidentialité et d’information applicables.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-bold text-navy">4. Conservation et vos droits</h2>
+          <p>
+            Vous pouvez à tout moment demander l’accès, la rectification ou la suppression des
+            informations que vous nous avez transmises en passant par notre{' '}
+            <a href="/contact" class="text-purple hover:underline">page de contact</a>
+            {SITE_CONFIG.contact.email && (
+              <>
+                {' '}ou en écrivant à{' '}
+                <a href={`mailto:${SITE_CONFIG.contact.email}`} class="text-purple hover:underline">
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </>
+            )}
+            .
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

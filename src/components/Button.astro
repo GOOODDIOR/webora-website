@@ -1,0 +1,53 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'dark' | 'outline-light' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  target,
+  rel,
+  ariaLabel,
+} = Astro.props;
+
+const baseClasses =
+  'group inline-flex items-center justify-center gap-2.5 font-sans font-semibold tracking-[-0.01em] rounded-lg transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]';
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-5 py-3 text-[0.94rem]',
+  lg: 'px-7 py-3.5 text-base',
+};
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary: 'bg-purple text-white hover:bg-purple-dark hover:shadow-[0_12px_26px_-10px_rgba(86,40,219,0.55)]',
+  secondary: 'bg-lavender text-navy hover:bg-lavender-deep',
+  dark: 'bg-navy text-white hover:bg-navy-soft hover:shadow-[0_12px_26px_-10px_rgba(23,20,47,0.45)]',
+  'outline-light': 'border border-white/25 text-white hover:border-white hover:bg-white/10',
+  ghost: 'border border-border bg-white text-navy hover:border-purple hover:text-purple',
+};
+
+const classes = [baseClasses, sizeClasses[size], variantClasses[variant], className];
+const resolvedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
+---
+
+{href ? (
+  <a href={href} class:list={classes} target={target} rel={resolvedRel} aria-label={ariaLabel}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={classes} aria-label={ariaLabel}>
+    <slot />
+  </button>
+)}

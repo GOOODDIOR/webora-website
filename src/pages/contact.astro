@@ -1,0 +1,170 @@
+---
+import { MessageCircle, Mail, Clock, ShieldCheck, Globe } from 'lucide-astro';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+
+const waUrl = buildWhatsAppUrl(
+  "Bonjour WEBORA, je souhaite obtenir des informations pour créer le site de mon entreprise."
+);
+---
+
+<BaseLayout
+  title="Contact & Demande de devis | WEBORA"
+  description="Présentez votre activité à WEBORA. Demandez un devis pour votre site vitrine, boutique en ligne ou accompagnement digital."
+  canonicalPath="/contact"
+>
+  <section class="bg-white pt-12 pb-12 lg:pt-18 lg:pb-14 border-b border-border">
+    <div class="container-editorial">
+      <div class="max-w-3xl space-y-4">
+        <p class="eyebrow text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Parlons de votre projet</span>
+        </p>
+        <h1 class="font-display text-4xl font-extrabold leading-[1.08] text-navy sm:text-5xl">
+          Présentez-nous votre activité, nous vous guidons avec clarté.
+        </h1>
+        <p class="text-base leading-relaxed text-muted sm:text-lg">
+          Que vous ayez déjà une idée précise de la formule souhaitée ou besoin d’un premier
+          conseil, décrivez votre besoin ci-dessous. Nous préparons ensuite une proposition claire
+          et adaptée à votre réalité.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface py-14 lg:py-20">
+    <div class="container-editorial grid gap-10 lg:grid-cols-12 lg:items-start">
+      <!-- Formulaire principal -->
+      <div class="lg:col-span-8">
+        <ContactForm />
+      </div>
+
+      <!-- Panneau d'informations & garanties -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="rounded-xl border border-border bg-white p-6 space-y-5">
+          <h2 class="font-display text-lg font-extrabold text-navy">
+            Échanges directs
+          </h2>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-3">
+              <Globe class="mt-0.5 h-4 w-4 shrink-0 text-purple" aria-hidden="true" />
+              <div>
+                <p class="font-semibold text-navy">Zone d’accompagnement</p>
+                <p class="text-muted">{SITE_CONFIG.contact.cityRegion}</p>
+              </div>
+            </div>
+
+            {SITE_CONFIG.contact.email && (
+              <div class="flex items-start gap-3">
+                <Mail class="mt-0.5 h-4 w-4 shrink-0 text-purple" aria-hidden="true" />
+                <div>
+                  <p class="font-semibold text-navy">Adresse e-mail</p>
+                  <a
+                    href={`mailto:${SITE_CONFIG.contact.email}`}
+                    class="text-purple hover:underline break-all"
+                  >
+                    {SITE_CONFIG.contact.email}
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {waUrl && (
+              <div class="flex items-start gap-3">
+                <MessageCircle class="mt-0.5 h-4 w-4 shrink-0 text-purple" aria-hidden="true" />
+                <div>
+                  <p class="font-semibold text-navy">WhatsApp</p>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-purple hover:underline"
+                  >
+                    {SITE_CONFIG.contact.whatsappDisplay || 'Ouvrir une conversation WhatsApp'} ↗
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {!SITE_CONFIG.contact.email && !waUrl && (
+              <div class="rounded-lg border border-border bg-surface p-3.5 text-xs leading-relaxed text-muted">
+                Utilisez le formulaire ci-contre pour décrire votre projet : indiquez votre numéro
+                WhatsApp ou votre adresse e-mail afin que nous puissions vous recontacter
+                directement.
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-navy p-6 text-white space-y-4">
+          <h2 class="font-display text-lg font-extrabold">
+            Ce qui se passe ensuite
+          </h2>
+          <ul class="space-y-3.5 text-xs leading-relaxed text-white/80">
+            <li class="flex items-start gap-2.5">
+              <Clock class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <span>
+                <strong class="text-white block">1. Étude de votre besoin</strong>
+                Nous relisons votre description, vérifions la formule la plus adaptée et préparons
+                les bonnes questions.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <span>
+                <strong class="text-white block">2. Proposition transparente</strong>
+                Vous recevez un périmètre détaillé, le tarif exact et les éventuels coûts tiers
+                avant tout engagement.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const prefillFromQuery = () => {
+    const params = new URLSearchParams(window.location.search);
+    const formule = params.get('formule');
+    const service = params.get('service');
+
+    const offerSelect = document.getElementById('offer') as HTMLSelectElement | null;
+    if (formule && offerSelect) {
+      const target = formule.toUpperCase();
+      for (const opt of Array.from(offerSelect.options)) {
+        if (opt.value.toUpperCase().includes(target)) {
+          offerSelect.value = opt.value;
+          break;
+        }
+      }
+    }
+
+    const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
+    if (service && serviceSelect) {
+      const slugMap: Record<string, string> = {
+        'creation-site-web': 'Création de sites web',
+        'boutique-en-ligne': 'Boutiques en ligne',
+        'identite-visuelle': 'Identité visuelle et design',
+        'referencement-seo': 'Référencement SEO',
+        'visibilite-locale': 'Référencement local',
+        'hebergement-domaine': 'Hébergement et noms de domaine',
+        'emails-professionnels': 'Adresses e-mail professionnelles',
+        maintenance: 'Maintenance et assistance',
+        'contenu-digital': 'Contenus et rédaction web',
+        'reservation-devis': 'Réservation et demandes de devis',
+        'photographie-professionnelle': 'Photographie professionnelle',
+        'integrations-outils': 'Intégrations et outils numériques',
+      };
+      if (slugMap[service]) {
+        serviceSelect.value = slugMap[service];
+      }
+    }
+  };
+
+  prefillFromQuery();
+</script>

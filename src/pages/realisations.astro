@@ -1,0 +1,374 @@
+---
+import { Image } from 'astro:assets';
+import { Monitor, Smartphone, ArrowUpRight, Check } from 'lucide-astro';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CTA from '../components/CTA.astro';
+
+import { PROJECTS, PROJECT_CATEGORIES } from '../data/projects';
+import { MEDIA } from '../data/media';
+---
+
+<BaseLayout
+  title="Réalisations & concepts de démonstration | WEBORA"
+  description="Explorez nos concepts de démonstration par secteur : hôtels, restaurants, boutiques de vêtements, entreprises de construction et prestataires de services."
+  canonicalPath="/realisations"
+>
+  <!-- En-tête éditorial -->
+  <section class="bg-white pt-12 pb-12 lg:pt-18 lg:pb-16 border-b border-border">
+    <div class="container-editorial">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Galerie de démonstrations</span>
+          </p>
+          <h1 class="font-display text-4xl font-extrabold leading-[1.08] text-navy sm:text-5xl">
+            Des architectures pensées pour des métiers concrets.
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Chaque projet ci-dessous est un <strong class="font-semibold text-navy">concept de démonstration</strong> conçu
+            par WEBORA pour montrer comment nous structurons l’information, la photographie et la
+            prise de contact sur ordinateur comme sur mobile.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 rounded-xl border border-lavender-deep bg-lavender p-5 text-xs leading-relaxed text-navy">
+          <p class="font-bold uppercase tracking-[0.1em] text-purple">Transparence</p>
+          <p class="mt-1.5">
+            Ces maquettes illustrent notre savoir-faire de conception avant attribution aux futurs
+            clients de chaque secteur. Aucune statistique commerciale fictive n’est affichée.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barre de filtres interactifs -->
+      <div class="mt-10 flex flex-wrap items-center gap-2.5" role="group" aria-label="Filtrer les réalisations par secteur">
+        {PROJECT_CATEGORIES.map((category, idx) => (
+          <button
+            type="button"
+            data-filter-btn={category}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'filter-btn rounded-lg border px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer',
+              idx === 0
+                ? 'border-purple bg-purple text-white'
+                : 'border-border bg-white text-navy hover:border-purple hover:text-purple',
+            ]}
+          >
+            {category}
+          </button>
+        ))}
+        <span id="projects-count" class="ml-auto text-xs font-medium text-subtle">
+          {PROJECTS.length} concepts affichés
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liste détaillée des concepts -->
+  <section class="bg-surface py-14 lg:py-20">
+    <div id="projects-list" class="container-editorial space-y-16">
+      {PROJECTS.map((project, idx) => {
+        const cover = MEDIA[project.coverImage];
+        const secondary = MEDIA[project.secondaryImage];
+        return (
+          <article
+            id={project.slug}
+            data-project-category={project.category}
+            class="project-item scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-white"
+            data-reveal
+          >
+            <div class="grid lg:grid-cols-12">
+              <!-- Zone visuelle : grande photo + secondaire + maquette interactive desktop/mobile -->
+              <div class="lg:col-span-7 bg-navy p-5 sm:p-7 text-white flex flex-col justify-between gap-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-md bg-gold px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-[0.08em] text-navy">
+                      {project.badge}
+                    </span>
+                    <span class="rounded-md border border-white/20 px-2.5 py-1 text-[0.7rem] font-semibold text-white/90">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  {project.hasMobileVersion && (
+                    <div
+                      class="inline-flex rounded-lg border border-white/15 bg-white/5 p-1 text-xs"
+                      role="group"
+                      aria-label={`Aperçu écran pour ${project.title}`}
+                    >
+                      <button
+                        type="button"
+                        data-view-toggle="desktop"
+                        data-target={project.slug}
+                        aria-pressed="true"
+                        class="view-btn inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1 font-semibold text-navy cursor-pointer transition-colors"
+                      >
+                        <Monitor class="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Ordinateur</span>
+                      </button>
+                      <button
+                        type="button"
+                        data-view-toggle="mobile"
+                        data-target={project.slug}
+                        aria-pressed="false"
+                        class="view-btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-semibold text-white/75 hover:text-white cursor-pointer transition-colors"
+                      >
+                        <Smartphone class="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Mobile</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <!-- Vue Ordinateur (fenêtre navigateur réaliste) -->
+                <div data-preview-desktop={project.slug} class="rounded-xl border border-white/15 bg-white text-navy overflow-hidden shadow-xl">
+                  <div class="flex items-center justify-between border-b border-border bg-surface px-4 py-2.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2.5 w-2.5 rounded-full bg-navy/20"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-navy/20"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-navy/20"></span>
+                    </div>
+                    <span class="rounded bg-white px-3 py-0.5 text-[0.68rem] font-medium text-subtle border border-border">
+                      https://{project.mockup.domain}
+                    </span>
+                    <span class="text-[0.65rem] font-semibold text-purple">Concept</span>
+                  </div>
+
+                  <div class="grid sm:grid-cols-12">
+                    <div class="sm:col-span-7 relative aspect-[16/11] sm:aspect-auto overflow-hidden">
+                      <Image
+                        src={cover.src}
+                        alt={cover.alt}
+                        width={960}
+                        height={620}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div class="sm:col-span-5 p-5 flex flex-col justify-between bg-white">
+                      <div>
+                        <p class="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-purple">
+                          {project.mockup.heroTag}
+                        </p>
+                        <h3 class="mt-2 font-display text-lg font-extrabold leading-snug text-navy">
+                          {project.mockup.heroHeadline}
+                        </h3>
+                        <div class="mt-4 space-y-2 border-t border-border pt-3">
+                          {project.mockup.sections.map((sec) => (
+                            <div class="rounded-md bg-surface p-2.5">
+                              <p class="text-xs font-bold text-navy">{sec.title}</p>
+                              <p class="text-[0.68rem] text-muted">{sec.detail}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div class="mt-4">
+                        <span
+                          class="inline-block rounded-md px-3 py-1.5 text-[0.72rem] font-semibold text-white"
+                          style={`background-color: ${project.mockup.brandColor};`}
+                        >
+                          {project.mockup.heroCta}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vue Mobile (cadre smartphone réaliste, masqué par défaut) -->
+                <div data-preview-mobile={project.slug} hidden class="flex justify-center py-2">
+                  <div class="w-72 rounded-[1.75rem] border-4 border-white/25 bg-white text-navy overflow-hidden shadow-2xl">
+                    <div class="flex items-center justify-between bg-navy px-4 py-2 text-[0.65rem] text-white/80">
+                      <span class="font-bold">{project.title}</span>
+                      <span>Menu ☰</span>
+                    </div>
+                    <div class="aspect-[16/10] w-full overflow-hidden">
+                      <Image
+                        src={secondary.src}
+                        alt={secondary.alt}
+                        width={540}
+                        height={340}
+                        loading="eager"
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div class="p-4 space-y-3">
+                      <p class="text-[0.62rem] font-bold uppercase tracking-[0.1em] text-purple">
+                        {project.mockup.heroTag}
+                      </p>
+                      <p class="font-display text-sm font-extrabold leading-snug text-navy">
+                        {project.mockup.heroHeadline}
+                      </p>
+                      <div class="space-y-1.5">
+                        {project.mockup.sections.map((sec) => (
+                          <div class="rounded border border-border px-2.5 py-2">
+                            <p class="text-[0.7rem] font-bold text-navy">{sec.title}</p>
+                            <p class="text-[0.62rem] text-muted">{sec.detail}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <div
+                        class="rounded-lg py-2 text-center text-xs font-semibold text-white"
+                        style={`background-color: ${project.mockup.brandColor};`}
+                      >
+                        {project.mockup.mobileQuickAction}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Aperçu photo complémentaire en pied de cadre -->
+                <div class="grid grid-cols-12 gap-4 items-center border-t border-white/10 pt-4">
+                  <div class="col-span-4 aspect-[16/10] overflow-hidden rounded-lg">
+                    <Image
+                      src={secondary.src}
+                      alt={secondary.alt}
+                      width={400}
+                      height={250}
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                  <p class="col-span-8 text-xs leading-relaxed text-white/75">
+                    <strong class="text-white">Direction visuelle :</strong> photographies d’ambiance
+                    et de métier associées à des points d’action visibles sur téléphone.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Colonne éditoriale & livrables du concept -->
+              <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                <div class="space-y-5">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-purple">
+                      {project.sectorLabel}
+                    </p>
+                    <h2 class="mt-1.5 font-display text-2xl font-extrabold text-navy sm:text-3xl">
+                      {project.title}
+                    </h2>
+                  </div>
+
+                  <p class="text-sm leading-relaxed text-muted">
+                    {project.summary}
+                  </p>
+
+                  <div class="rounded-xl bg-surface p-4 border border-border">
+                    <p class="text-xs font-bold uppercase tracking-[0.08em] text-navy">
+                      Objectif du concept
+                    </p>
+                    <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                      {project.conceptObjective}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.08em] text-subtle">
+                      Écrans et modules présentés
+                    </p>
+                    <ul class="mt-3 space-y-2 text-sm text-navy/90">
+                      {project.screens.map((screen) => (
+                        <li class="flex items-start gap-2.5">
+                          <Check class="mt-0.5 h-4 w-4 shrink-0 text-purple" aria-hidden="true" />
+                          <span>{screen}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="border-t border-border pt-6 space-y-3">
+                  <div class="flex items-center justify-between text-xs text-muted">
+                    <span>Formule adaptée</span>
+                    <span class="font-bold text-navy">{project.recommendedOffer}</span>
+                  </div>
+                  <Button href="/contact" variant="primary" size="md" class="w-full justify-center">
+                    <span>Créer un site dans ce secteur</span>
+                    <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <CTA
+    title="Votre activité mérite sa propre réalisation."
+    description="Parlez-nous de votre entreprise et construisons une vitrine adaptée à vos clients."
+    primaryLabel="Parler de mon projet"
+    primaryHref="/contact"
+    secondaryLabel="Voir nos tarifs"
+    secondaryHref="/offres"
+  />
+</BaseLayout>
+
+<script>
+  const initRealisations = () => {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+    const projectItems = document.querySelectorAll<HTMLElement>('[data-project-category]');
+    const countLabel = document.getElementById('projects-count');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filterBtn || 'Tous';
+
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-purple', active);
+          b.classList.toggle('border-purple', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('text-navy', !active);
+        });
+
+        let visibleCount = 0;
+        projectItems.forEach((item) => {
+          const cat = item.dataset.projectCategory;
+          const match = selected === 'Tous' || cat === selected;
+          item.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+
+        if (countLabel) {
+          countLabel.textContent =
+            visibleCount > 1
+              ? `${visibleCount} concepts affichés`
+              : `${visibleCount} concept affiché`;
+        }
+      });
+    });
+
+    const viewButtons = document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]');
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.viewToggle;
+        const target = btn.dataset.target;
+        if (!mode || !target) return;
+
+        const desktopView = document.querySelector<HTMLElement>(`[data-preview-desktop="${target}"]`);
+        const mobileView = document.querySelector<HTMLElement>(`[data-preview-mobile="${target}"]`);
+        const siblingBtns = document.querySelectorAll<HTMLButtonElement>(`[data-target="${target}"]`);
+
+        siblingBtns.forEach((b) => {
+          const isSelected = b.dataset.viewToggle === mode;
+          b.setAttribute('aria-pressed', String(isSelected));
+          b.classList.toggle('bg-white', isSelected);
+          b.classList.toggle('text-navy', isSelected);
+          b.classList.toggle('text-white/75', !isSelected);
+        });
+
+        if (desktopView && mobileView) {
+          desktopView.hidden = mode !== 'desktop';
+          mobileView.hidden = mode !== 'mobile';
+        }
+      });
+    });
+  };
+
+  initRealisations();
+</script>

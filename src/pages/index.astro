@@ -1,0 +1,789 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight, CheckCircle2, ShieldCheck, Layers, MessageSquare } from 'lucide-astro';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+import { MEDIA } from '../data/media';
+import { FEATURED_SERVICES, SECONDARY_SERVICES } from '../data/services';
+import { OFFERS } from '../data/offers';
+import { PROJECTS } from '../data/projects';
+import { FAQ_ITEMS } from '../data/faq';
+import { SITE_CONFIG } from '../config/site';
+
+const heroPreviews = [
+  {
+    id: 'hotel',
+    label: 'Hôtel',
+    title: 'Résidence Horizon — Réservez votre séjour en ligne',
+    cta: 'WhatsApp Direct',
+    offer: 'Dès 39 900 FCFA',
+    href: '/realisations#residence-horizon-kribi',
+    image: MEDIA.hotelLobby,
+  },
+  {
+    id: 'restaurant',
+    label: 'Restaurant',
+    title: "Table d'Ébène — Carte du jour & réservation de table",
+    cta: 'Réserver en ligne',
+    offer: 'Formule BUSINESS',
+    href: '/realisations#table-debene',
+    image: MEDIA.restaurantDining,
+  },
+  {
+    id: 'boutique',
+    label: 'Boutique',
+    title: 'Atelier Kora — Collection & commande directe WhatsApp',
+    cta: 'Voir le catalogue',
+    offer: 'Formule PREMIUM',
+    href: '/realisations#atelier-kora',
+    image: MEDIA.boutiqueInterior,
+  },
+  {
+    id: 'btp',
+    label: 'BTP',
+    title: 'Bâtir & Structure — Demandez une visite technique',
+    cta: 'Demander un devis',
+    offer: 'Formule BUSINESS',
+    href: '/realisations#batir-structure-afrique',
+    image: MEDIA.constructionSite,
+  },
+];
+
+const approachSteps = [
+  {
+    number: '01',
+    title: 'Vous nous présentez votre activité',
+    description:
+      'Lors d’un échange simple, vous nous expliquez votre métier, vos services, vos clients et vos objectifs — sans aucun terme technique.',
+    clientRole: 'Vous parlez de votre métier en 15 min (oral, notes ou WhatsApp).',
+    weboraRole: 'Nous clarifions vos objectifs et sélectionnons la structure adaptée.',
+  },
+  {
+    number: '02',
+    title: 'Nous préparons votre projet',
+    description:
+      'Nous structurons l’arborescence des pages, organisons vos contenus et définissons une direction visuelle cohérente avec votre secteur.',
+    clientRole: 'Vous validez le plan des pages et transmettez vos photos existantes.',
+    weboraRole: 'Nous rédigeons et mettons en forme vos textes commerciaux.',
+  },
+  {
+    number: '03',
+    title: 'Nous concevons votre site',
+    description:
+      'Nous développons votre site sur mesure, lisible sur smartphone comme sur ordinateur, avec vos boutons WhatsApp, appel et formulaire.',
+    clientRole: 'Vous testez le lien d’aperçu directement depuis votre téléphone.',
+    weboraRole: 'Nous ajustons chaque détail selon vos retours et corrections prévues.',
+  },
+  {
+    number: '04',
+    title: 'Nous le publions',
+    description:
+      'Après vos vérifications et corrections, nous configurons le nom de domaine, le certificat HTTPS et les réglages essentiels pour Google.',
+    clientRole: 'Vous donnez le feu vert final pour l’ouverture au public.',
+    weboraRole: 'Nous gérons le HTTPS, les DNS, les cartes Maps et l’indexation initiale.',
+  },
+  {
+    number: '05',
+    title: 'Nous vous accompagnons',
+    description:
+      'Vous restez accompagné après la mise en ligne pour vos ajustements, votre prise en main et la continuité de votre présence numérique.',
+    clientRole: 'Vous partagez votre site et recevez vos demandes clients.',
+    weboraRole: 'Nous restons disponibles pour le support, les mises à jour et l’évolution.',
+  },
+];
+
+const workingMilestones = [
+  {
+    phase: 'Étape 1 · Cadrage',
+    title: 'Compréhension de votre métier',
+    detail:
+      'Un entretien clair pour recueillir vos offres, vos photos existantes, votre zone géographique et les attentes de vos clients.',
+  },
+  {
+    phase: 'Étape 2 · Structure & Design',
+    title: 'Maquette lisible et crédible',
+    detail:
+      'Nous mettons en forme vos textes et concevons une interface sobre qui valorise votre entreprise dès les premières secondes.',
+  },
+  {
+    phase: 'Étape 3 · Mise au point',
+    title: 'Validation et ajustements',
+    detail:
+      'Vous consultez le site sur votre propre téléphone et demandez les retouches prévues dans votre formule avant publication.',
+  },
+  {
+    phase: 'Étape 4 · Lancement',
+    title: 'Mise en ligne et suivi',
+    detail:
+      'Activation HTTPS, vérifications multi-écrans, transmission de vos accès et assistance après livraison.',
+  },
+];
+
+const whyWebora = [
+  {
+    title: 'Prix accessibles',
+    detail: 'Des formules structurées dès 39 900 FCFA pour permettre aux petites entreprises d’accéder à un vrai niveau de qualité.',
+  },
+  {
+    title: 'Prise en charge complète',
+    detail: 'De la structuration des textes à la mise en ligne HTTPS, vous n’avez pas à maîtriser la technique.',
+  },
+  {
+    title: 'Design professionnel',
+    detail: 'Des interfaces sobres, photographiques et soignées qui inspirent immédiatement confiance à vos clients.',
+  },
+  {
+    title: 'Solutions adaptées aux entreprises africaines',
+    detail: 'Sites légers sur mobile, intégration naturelle de WhatsApp, de l’appel direct et des usages locaux.',
+  },
+  {
+    title: 'Accompagnement personnalisé',
+    detail: 'Un interlocuteur humain qui prend le temps de comprendre votre secteur avant de concevoir vos pages.',
+  },
+  {
+    title: 'Transparence des coûts',
+    detail: 'Ce qui est inclus est clairement listé ; les services tiers (domaine, hébergement premium, options) sont annoncés sans surprise.',
+  },
+  {
+    title: 'Assistance après livraison',
+    detail: 'Nous restons disponibles après la publication pour vous aider à faire vivre et évoluer votre outil digital.',
+  },
+];
+
+const groupedSecondaryServices = [
+  {
+    label: 'Visibilité & Acquisition',
+    items: SECONDARY_SERVICES.filter((s) => s.category === 'Visibilité & Acquisition'),
+  },
+  {
+    label: 'Infrastructure & Fiabilité',
+    items: SECONDARY_SERVICES.filter((s) => s.category === 'Infrastructure & Fiabilité'),
+  },
+  {
+    label: 'Contenus & Conversion',
+    items: SECONDARY_SERVICES.filter((s) => s.category === 'Contenus & Conversion'),
+  },
+];
+---
+
+<BaseLayout
+  title="WEBORA — Votre entreprise mérite d'être visible | Agence digitale"
+  description="WEBORA conçoit des sites web professionnels accessibles pour les entreprises africaines. De l'idée à la mise en ligne : sites vitrines, boutiques en ligne, SEO et accompagnement complet."
+  canonicalPath="/"
+>
+  <!-- SECTION B — HERO ÉDITORIAL ASYMÉTRIQUE -->
+  <section class="relative overflow-hidden bg-white pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <div class="container-editorial">
+      <!-- En-tête typographique grand format -->
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>{SITE_CONFIG.brand.secondaryTagline} · Agence digitale</span>
+          </p>
+          <h1 class="mt-4 font-display text-[2.4rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-navy sm:text-5xl lg:text-[4.15rem]">
+            Votre entreprise mérite d'être visible.
+          </h1>
+        </div>
+
+        <div class="lg:col-span-4 space-y-5 lg:pb-2">
+          <p class="text-base leading-relaxed text-muted sm:text-[1.05rem]">
+            Nous créons des sites web professionnels et prenons en charge votre présence numérique.
+            De la conception à la mise en ligne, nous nous occupons de tout.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <Button href="/offres" variant="primary" size="md">
+              <span>Découvrir nos offres</span>
+              <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+            </Button>
+            <Button href="/contact" variant="ghost" size="md">
+              Parler de mon projet
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Composition photographique & aperçu d'interface réelle en superposition -->
+      <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:items-stretch">
+        <!-- Grande photographie principale + maquette web superposée -->
+        <div class="relative lg:col-span-8" data-image-reveal>
+          <div class="overflow-hidden rounded-2xl border border-border bg-navy">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-lavender">
+              <Image
+                src={MEDIA.heroEntrepreneur.src}
+                alt={MEDIA.heroEntrepreneur.alt}
+                width={1440}
+                height={900}
+                loading="eager"
+                fetchpriority="high"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-white">
+              <p class="text-xs sm:text-sm font-medium text-white/90">
+                Accompagnement dédié aux PME, commerces, hôtels, restaurants et prestataires.
+              </p>
+              <span class="rounded-md bg-white/15 px-2.5 py-1 text-[0.7rem] font-semibold">
+                Cameroun &amp; Afrique francophone
+              </span>
+            </div>
+          </div>
+
+          <!-- Maquette d'interface web interactive superposée sur desktop -->
+          <div
+            id="hero-showcase-card"
+            class="hidden md:block absolute -right-4 top-6 w-72 rounded-xl border border-border bg-white p-4 shadow-[0_24px_60px_-20px_rgba(23,20,47,0.32)] transition-transform duration-300 ease-out hover:-translate-y-1.5"
+          >
+            <div class="flex items-center justify-between border-b border-border pb-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-purple"></span>
+                <span class="text-[0.65rem] font-semibold text-navy">Aperçu interactif · Concept</span>
+              </div>
+              <span class="rounded bg-lavender px-1.5 py-0.5 text-[0.6rem] font-bold text-purple">
+                HTTPS
+              </span>
+            </div>
+
+            <!-- Sélecteur sectoriel interactif -->
+            <div class="mt-2.5 flex flex-wrap gap-1" role="tablist" aria-label="Aperçu par secteur">
+              {heroPreviews.map((item, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-hero-tab={item.id}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'hero-tab rounded-md px-2 py-1 text-[0.64rem] font-semibold transition-colors cursor-pointer',
+                    i === 0
+                      ? 'bg-purple text-white'
+                      : 'bg-surface text-muted hover:bg-lavender hover:text-navy',
+                  ]}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {heroPreviews.map((item, i) => (
+              <div
+                data-hero-panel={item.id}
+                hidden={i !== 0}
+                class="mt-3 space-y-2.5 animate-panel"
+              >
+                <a href={item.href} class="block aspect-[16/9] overflow-hidden rounded-lg bg-surface group/thumb">
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    width={420}
+                    height={236}
+                    loading="eager"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+                  />
+                </a>
+                <p class="font-display text-xs font-extrabold leading-snug text-navy">
+                  {item.title}
+                </p>
+                <div class="flex items-center justify-between pt-1">
+                  <a
+                    href={item.href}
+                    class="rounded bg-purple px-2.5 py-1 text-[0.62rem] font-semibold text-white hover:bg-purple-dark transition-colors"
+                  >
+                    {item.cta}
+                  </a>
+                  <span class="text-[0.62rem] font-medium text-subtle">
+                    {item.offer}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Colonne photographique secondaire & promesse -->
+        <div class="flex flex-col justify-between gap-6 lg:col-span-4">
+          <div class="interactive-card overflow-hidden rounded-2xl border border-border bg-surface group" data-image-reveal>
+            <div class="aspect-[4/3] w-full overflow-hidden">
+              <Image
+                src={MEDIA.cafeCommerce.src}
+                alt={MEDIA.cafeCommerce.alt}
+                width={800}
+                height={600}
+                loading="eager"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.1em] text-purple">
+                Notre promesse
+              </p>
+              <p class="mt-1.5 font-display text-base font-bold leading-snug text-navy">
+                « {SITE_CONFIG.brand.promise} »
+              </p>
+            </div>
+          </div>
+
+          <div class="interactive-card-dark rounded-2xl bg-navy p-6 text-white transition-all duration-300 hover:border-purple border border-transparent">
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-gold">
+              Zéro jargon technique
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-white/80">
+              Vous n’avez pas à connaître l’hébergement, le code ou le SEO : nous prenons en charge
+              chaque étape, jusqu’à la mise en ligne et au suivi.
+            </p>
+            <a
+              href="/a-propos"
+              class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:underline"
+            >
+              <span>Comprendre notre approche</span>
+              <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION C — PRÉSENTATION DE NOTRE APPROCHE -->
+  <section class="bg-lavender py-20 lg:py-28 border-y border-lavender-deep">
+    <div class="container-editorial">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:sticky lg:top-28 lg:self-start space-y-6" data-reveal="left">
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Prise en charge complète</span>
+          </p>
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-[2.65rem]">
+            Le numérique professionnel, sans la complexité.
+          </h2>
+          <p class="text-base leading-relaxed text-muted">
+            Créer un site ne devrait jamais exiger des connaissances techniques ou des semaines de
+            gestion compliquée. Vous vous concentrez sur vos clients et vos opérations ; WEBORA
+            orchestre l’ensemble du projet web.
+          </p>
+
+          <div class="overflow-hidden rounded-xl border border-lavender-deep bg-white">
+            <div class="aspect-[16/10] w-full overflow-hidden">
+              <Image
+                src={MEDIA.teamMeeting.src}
+                alt={MEDIA.teamMeeting.alt}
+                width={800}
+                height={500}
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <p class="px-4 py-3 text-xs font-medium text-muted">
+              Un accompagnement pensé pour les dirigeants et commerçants qui manquent de temps.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-lavender-deep bg-white p-6 sm:p-8 lg:p-10">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-subtle">
+                Notre processus en 5 étapes
+              </p>
+              <span class="text-[0.72rem] font-medium text-purple">
+                Cliquez sur une étape pour voir le détail
+              </span>
+            </div>
+            <ol class="mt-5 space-y-2.5">
+              {approachSteps.map((step, i) => (
+                <li data-reveal>
+                  <button
+                    type="button"
+                    data-step-btn={step.number}
+                    aria-expanded={i === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'step-card w-full text-left rounded-xl border p-5 transition-all duration-200 cursor-pointer',
+                      i === 0
+                        ? 'border-purple bg-lavender/45'
+                        : 'border-border bg-white hover:border-purple/50 hover:bg-surface',
+                    ]}
+                  >
+                    <div class="grid gap-3 sm:grid-cols-12 sm:items-start">
+                      <span class="sm:col-span-2 font-display text-2xl font-extrabold text-purple tabular-nums">
+                        {step.number}
+                      </span>
+                      <div class="sm:col-span-10">
+                        <h3 class="font-display text-lg font-bold text-navy sm:text-xl">
+                          {step.title}
+                        </h3>
+                        <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                          {step.description}
+                        </p>
+                        <div
+                          data-step-detail={step.number}
+                          hidden={i !== 0}
+                          class="mt-4 grid gap-3 border-t border-purple/15 pt-3.5 text-xs sm:grid-cols-2 animate-panel"
+                        >
+                          <div class="rounded-lg bg-white p-3 border border-border">
+                            <span class="font-bold uppercase tracking-[0.08em] text-subtle block">Votre rôle</span>
+                            <span class="mt-1 block text-navy">{step.clientRole}</span>
+                          </div>
+                          <div class="rounded-lg bg-navy p-3 text-white">
+                            <span class="font-bold uppercase tracking-[0.08em] text-gold block">WEBORA s’occupe de</span>
+                            <span class="mt-1 block text-white/90">{step.weboraRole}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION D — NOS SERVICES (Hiérarchisé, sans grille uniforme de 12 cartes) -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="container-editorial">
+      <div class="flex flex-col gap-6 border-b border-border pb-10 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+        <div class="max-w-2xl space-y-3">
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Catalogue de services</span>
+          </p>
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-[2.65rem]">
+            Tout ce qu'il faut pour exister et grandir en ligne.
+          </h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <Button href="/services" variant="ghost" size="md">
+            <span>Voir tout le catalogue</span>
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+
+      <!-- 3 services phares en grand format photographique -->
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {FEATURED_SERVICES.map((service, idx) => (
+          <ServiceCard service={service} variant="featured" index={idx} />
+        ))}
+      </div>
+
+      <!-- 9 services complémentaires présentés sous forme d'index éditorial groupé -->
+      <div class="mt-16 grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4 space-y-4" data-reveal>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-purple">
+            Prestations associées &amp; accompagnement
+          </p>
+          <h3 class="font-display text-2xl font-extrabold text-navy">
+            Visibilité, technique, contenus et outils du quotidien.
+          </h3>
+          <p class="text-sm leading-relaxed text-muted">
+            Chaque prestation dispose de sa fiche détaillée expliquant ce que nous réalisons
+            concrètement, les livrables et les éventuels frais externes associés.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 space-y-10">
+          {groupedSecondaryServices.map((group) => (
+            <div>
+              <h4 class="border-b border-navy/20 pb-2 text-xs font-bold uppercase tracking-[0.14em] text-navy">
+                {group.label}
+              </h4>
+              <div>
+                {group.items.map((service, idx) => (
+                  <ServiceCard service={service} variant="row" index={idx} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION E — NOS RÉALISATIONS (Section sombre éditoriale) -->
+  <section class="bg-navy py-20 lg:py-28 text-white">
+    <div class="container-editorial">
+      <div class="flex flex-col gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+        <div class="max-w-2xl space-y-3">
+          <p class="eyebrow text-gold">
+            <span class="eyebrow-bar !bg-gold" aria-hidden="true"></span>
+            <span>Démonstrations sectorielles</span>
+          </p>
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[2.65rem]">
+            Des concepts concrets adaptés à votre secteur d'activité.
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-white/75">
+            Ces réalisations sont des <strong class="text-white font-semibold">concepts de démonstration</strong> créés par notre studio pour illustrer la qualité de présentation accessible à chaque métier.
+          </p>
+        </div>
+        <Button href="/realisations" variant="outline-light" size="md">
+          <span>Explorer la galerie complète</span>
+          <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+        </Button>
+      </div>
+
+      <!-- Premier projet mis en avant en pleine largeur + 4 projets en grille équilibrée -->
+      <div class="mt-12 space-y-6">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <ProjectCard project={PROJECTS[0]} darkSurface={true} />
+          </div>
+          <div class="lg:col-span-5">
+            <ProjectCard project={PROJECTS[1]} darkSurface={true} />
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          {PROJECTS.slice(2).map((project) => (
+            <ProjectCard project={project} darkSurface={true} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION F — PRÉSENTATION DES OFFRES -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="container-editorial">
+      <div class="mx-auto max-w-2xl text-center space-y-3" data-reveal>
+        <p class="eyebrow justify-center text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Tarifs clairs en FCFA</span>
+        </p>
+        <h2 class="font-display text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-[2.65rem]">
+          Trois formules adaptées à la maturité de votre activité.
+        </h2>
+        <p class="text-base leading-relaxed text-muted">
+          Des tarifs transparents pour lancer ou structurer votre présence en ligne sans coûts cachés.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+        {OFFERS.map((offer) => (
+          <PricingCard offer={offer} mode="summary" />
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 rounded-xl border border-border bg-surface px-6 py-5 sm:flex-row" data-reveal>
+        <p class="text-sm text-muted">
+          <strong class="font-semibold text-navy">Transparence :</strong> le nom de domaine, l’hébergement premium, les e-mails payants ou la photographie sur site font l’objet de propositions séparées sur devis.
+        </p>
+        <a
+          href="/offres"
+          class="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-purple hover:underline"
+        >
+          <span>Voir le tableau comparatif complet</span>
+          <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION G — NOTRE MÉTHODE DE TRAVAIL -->
+  <section class="bg-surface py-20 lg:py-24 border-y border-border">
+    <div class="container-editorial">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5 space-y-4" data-reveal>
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Méthode de travail</span>
+          </p>
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
+            Simplicité, clarté et suivi à chaque étape.
+          </h2>
+          <p class="text-base leading-relaxed text-muted">
+            Nous avançons par validations courtes et concrètes afin que vous sachiez toujours où en
+            est votre projet, ce qui est livré et à quelle date.
+          </p>
+          <div class="overflow-hidden rounded-xl border border-border bg-white" data-image-reveal>
+            <div class="aspect-[16/10] w-full overflow-hidden">
+              <Image
+                src={MEDIA.serviceConsulting.src}
+                alt={MEDIA.serviceConsulting.alt}
+                width={800}
+                height={500}
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+          {workingMilestones.map((item, idx) => (
+            <div
+              class="interactive-card group rounded-xl border border-border bg-white p-6 hover:border-purple/60"
+              data-reveal
+              data-reveal-delay={String((idx % 4) + 1)}
+            >
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-purple">
+                {item.phase}
+              </p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy group-hover:text-purple transition-colors">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION H — POURQUOI WEBORA ? -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="container-editorial">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5 space-y-6" data-reveal>
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Pourquoi WEBORA ?</span>
+          </p>
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
+            Un partenaire accessible qui parle le langage de votre entreprise.
+          </h2>
+          <div class="overflow-hidden rounded-2xl border border-border bg-surface" data-image-reveal>
+            <div class="aspect-[4/3] w-full overflow-hidden">
+              <Image
+                src={MEDIA.businessOwner.src}
+                alt={MEDIA.businessOwner.alt}
+                width={840}
+                height={630}
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-xs text-muted">
+            <div class="rounded-lg border border-border p-3">
+              <ShieldCheck class="h-4 w-4 text-purple mb-1.5" aria-hidden="true" />
+              <span class="font-semibold text-navy block">Propriété client</span>
+              <span>Vos accès vous appartiennent</span>
+            </div>
+            <div class="rounded-lg border border-border p-3">
+              <Layers class="h-4 w-4 text-purple mb-1.5" aria-hidden="true" />
+              <span class="font-semibold text-navy block">Sur-mesure</span>
+              <span>Adapté à votre métier</span>
+            </div>
+            <div class="rounded-lg border border-border p-3">
+              <MessageSquare class="h-4 w-4 text-purple mb-1.5" aria-hidden="true" />
+              <span class="font-semibold text-navy block">Échange direct</span>
+              <span>Sans jargon technique</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ul class="divide-y divide-border border-y border-border">
+            {whyWebora.map((adv) => (
+              <li
+                class="group flex items-start gap-4 py-5 px-3 -mx-3 rounded-lg transition-all duration-200 hover:bg-surface hover:pl-5"
+                data-reveal
+              >
+                <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-purple transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+                <div>
+                  <h3 class="font-display text-lg font-bold text-navy group-hover:text-purple transition-colors">{adv.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{adv.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION I — FAQ -->
+  <section class="bg-white py-20 lg:py-24 border-t border-border">
+    <div class="container-editorial">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-28 lg:self-start" data-reveal>
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Questions fréquentes</span>
+          </p>
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-navy">
+            Tout savoir avant de lancer votre site.
+          </h2>
+          <p class="text-sm leading-relaxed text-muted">
+            Tarifs, délais, propriété du nom de domaine, contenus ou maintenance : nos réponses sont
+            directes et transparentes.
+          </p>
+          <div class="pt-2">
+            <Button href="/contact" variant="secondary" size="sm">
+              Poser une question précise
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8" data-reveal>
+          <FAQ items={FAQ_ITEMS} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION J — CTA FINAL -->
+  <CTA />
+</BaseLayout>
+
+<script>
+  const initHomeInteractions = () => {
+    // 1. Sélecteur interactif dans le Hero
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-hero-tab]');
+    const panels = document.querySelectorAll<HTMLElement>('[data-hero-panel]');
+
+    const activateHeroTab = (id: string) => {
+      tabs.forEach((t) => {
+        const active = t.dataset.heroTab === id;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-purple', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('bg-surface', !active);
+        t.classList.toggle('text-muted', !active);
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.heroPanel !== id;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.heroTab;
+        if (id) activateHeroTab(id);
+      });
+    });
+
+    // 2. Étapes interactives de la section Approche
+    const stepBtns = document.querySelectorAll<HTMLButtonElement>('[data-step-btn]');
+    const stepDetails = document.querySelectorAll<HTMLElement>('[data-step-detail]');
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.stepBtn;
+        if (!target) return;
+
+        stepBtns.forEach((b) => {
+          const active = b.dataset.stepBtn === target;
+          b.setAttribute('aria-expanded', String(active));
+          b.classList.toggle('border-purple', active);
+          b.classList.toggle('bg-lavender/45', active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('bg-white', !active);
+        });
+
+        stepDetails.forEach((d) => {
+          d.hidden = d.dataset.stepDetail !== target;
+        });
+      });
+    });
+  };
+
+  initHomeInteractions();
+</script>

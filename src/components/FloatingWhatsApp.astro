@@ -1,0 +1,36 @@
+---
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+
+const whatsappHref = buildWhatsAppUrl(
+  "Bonjour WEBORA, je souhaite échanger avec vous à propos d'un projet web."
+);
+---
+
+{whatsappHref && (
+  <a
+    id="floating-whatsapp-btn"
+    href={whatsappHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Contacter WEBORA directement sur WhatsApp (${SITE_CONFIG.contact.whatsappDisplay || SITE_CONFIG.contact.whatsappNumber})`}
+    class="group fixed right-4 bottom-4 z-40 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-navy py-2.5 pr-4 pl-2.5 text-white shadow-[0_16px_38px_-12px_rgba(23,20,47,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:border-purple hover:bg-purple focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-purple sm:right-6 sm:bottom-6"
+  >
+    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-200 group-hover:scale-105">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        class="h-5 w-5"
+        aria-hidden="true"
+      >
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375a9.92 9.92 0 0 0 4.75 1.219h.004c5.516 0 9.965-4.453 9.965-9.969 0-2.656-1.031-5.156-2.906-7.031A9.897 9.897 0 0 0 12.031 2Zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.004.578.012.188.008.438-.07.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.312.391-.453.516-.156.156-.312.328-.141.625.172.297.766 1.266 1.641 2.047 1.125 1.016 2.078 1.328 2.375 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438Z" />
+      </svg>
+    </span>
+    <span class="flex flex-col leading-tight">
+      <span class="text-xs font-bold tracking-tight">WhatsApp</span>
+      <span class="hidden sm:inline text-[0.68rem] text-white/75 group-hover:text-white/95">
+        Contact direct
+      </span>
+    </span>
+  </a>
+)}

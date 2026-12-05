@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import { CheckCircle2, Globe2, Handshake, ShieldCheck, ArrowUpRight } from 'lucide-astro';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CTA from '../components/CTA.astro';
+
+import { MEDIA } from '../data/media';
+import { SITE_CONFIG } from '../config/site';
+
+const values = [
+  {
+    title: 'Accessibilité réelle',
+    description:
+      'Nous pensons que les boutiques, artisans, restaurants, hôtels et PME à budget maîtrisé ont droit au même niveau de clarté et d’image professionnelle que les grandes structures.',
+  },
+  {
+    title: 'Clarté et pédagogie',
+    description:
+      'Pas de jargon technique inutile. Chaque décision, chaque tarif et chaque étape de création sont expliqués dans un langage simple et direct.',
+  },
+  {
+    title: 'Honnêteté commerciale',
+    description:
+      'Nous ne promettons jamais une position garantie sur Google, nous n’inventons ni clients ni témoignages, et nous distinguons clairement ce qui est inclus des options payantes.',
+  },
+  {
+    title: 'Respect de votre autonomie',
+    description:
+      'Votre nom de domaine, vos comptes et vos contenus vous appartiennent. Nous vous accompagnons comme un partenaire, sans vous enfermer.',
+  },
+];
+
+const workPrinciples = [
+  {
+    step: 'Écoute terrain',
+    detail: 'Nous partons toujours de votre activité concrète, de vos clients et de votre zone géographique.',
+  },
+  {
+    step: 'Prise en charge de bout en bout',
+    detail: 'Rédaction structurée, design, adaptation mobile, mise en ligne HTTPS et réglages essentiels : vous gardez l’esprit libre.',
+  },
+  {
+    step: 'Exigence visuelle',
+    detail: 'Même sur une formule d’entrée de gamme, le site doit rester rapide, lisible sur téléphone et valoriser votre savoir-faire.',
+  },
+  {
+    step: 'Continuité après livraison',
+    detail: 'Un site vit avec votre entreprise : nous restons disponibles pour vos mises à jour et vos évolutions futures.',
+  },
+];
+---
+
+<BaseLayout
+  title="À propos de WEBORA | Rendre le numérique professionnel accessible en Afrique"
+  description="Découvrez la vision, la mission, les valeurs et la manière de travailler de WEBORA : accompagner les petites et moyennes entreprises africaines vers une présence en ligne sérieuse."
+  canonicalPath="/a-propos"
+>
+  <!-- En-tête éditorial -->
+  <section class="bg-white pt-12 pb-16 lg:pt-18 lg:pb-24 border-b border-border">
+    <div class="container-editorial">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <p class="eyebrow text-purple">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>À propos de WEBORA</span>
+          </p>
+          <h1 class="font-display text-4xl font-extrabold leading-[1.08] text-navy sm:text-5xl">
+            Rendre le web professionnel accessible aux entreprises africaines.
+          </h1>
+          <p class="text-base leading-relaxed text-muted sm:text-lg">
+            WEBORA est née d’un constat simple : trop d’entreprises sérieuses, actives et utiles
+            restent peu visibles ou dépendantes uniquement des réseaux sociaux, faute de partenaire
+            capable de leur proposer un site professionnel à un tarif réaliste et sans complexité
+            technique.
+          </p>
+          <p class="text-sm font-semibold text-navy border-l-2 border-purple pl-4">
+            « {SITE_CONFIG.brand.promise} »
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid gap-4 sm:grid-cols-2">
+          <div class="overflow-hidden rounded-2xl border border-border bg-surface sm:col-span-2" data-image-reveal>
+            <div class="aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src={MEDIA.heroEntrepreneur.src}
+                alt={MEDIA.heroEntrepreneur.alt}
+                width={1100}
+                height={620}
+                loading="eager"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="bg-lavender py-16 lg:py-24 border-b border-lavender-deep">
+    <div class="container-editorial grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-lavender-deep bg-white p-8 lg:p-10 space-y-4" data-reveal>
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lavender text-purple">
+          <Globe2 class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h2 class="font-display text-2xl font-extrabold text-navy sm:text-3xl">
+          Notre vision
+        </h2>
+        <p class="text-base leading-relaxed text-muted">
+          Permettre à chaque entreprise africaine — du commerce de quartier à l’hôtel indépendant,
+          du restaurant au prestataire de services ou à l’entreprise de construction — d’exister sur
+          Internet avec une image à la hauteur de son travail réel.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-lavender-deep bg-white p-8 lg:p-10 space-y-4" data-reveal>
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lavender text-purple">
+          <Handshake class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h2 class="font-display text-2xl font-extrabold text-navy sm:text-3xl">
+          Notre mission
+        </h2>
+        <p class="text-base leading-relaxed text-muted">
+          Prendre en charge l’ensemble des étapes d’un projet web, de la formulation claire du
+          message jusqu’à la mise en ligne sécurisée et au suivi, afin que le dirigeant reste
+          pleinement concentré sur son métier.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nos valeurs -->
+  <section class="bg-white py-16 lg:py-24">
+    <div class="container-editorial">
+      <div class="max-w-2xl space-y-3 mb-12" data-reveal>
+        <p class="eyebrow text-purple">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>Nos principes</span>
+        </p>
+        <h2 class="font-display text-3xl font-extrabold text-navy sm:text-4xl">
+          Les valeurs qui guident chaque collaboration.
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {values.map((val, idx) => (
+          <div class="rounded-xl border border-border bg-surface p-7" data-reveal>
+            <span class="font-display text-sm font-extrabold text-purple tabular-nums">
+              0{idx + 1}
+            </span>
+            <h3 class="mt-2 font-display text-xl font-bold text-navy">{val.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{val.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Notre manière de travailler & engagement local -->
+  <section class="bg-navy py-16 lg:py-24 text-white">
+    <div class="container-editorial grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5 space-y-5" data-reveal>
+        <p class="eyebrow text-gold">
+          <span class="eyebrow-bar !bg-gold" aria-hidden="true"></span>
+          <span>Engagement terrain</span>
+        </p>
+        <h2 class="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
+          Une agence ancrée dans les usages locaux, ouverte sur le continent.
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed text-white/75">
+          WEBORA accompagne en priorité les entreprises au <strong class="text-white">Cameroun</strong> et
+          en <strong class="text-white">Afrique francophone</strong>, avec une architecture pensée
+          pour s’étendre progressivement vers les marchés anglophones et le Rwanda.
+        </p>
+        <div class="rounded-xl border border-white/15 bg-white/5 p-5 space-y-2 text-xs leading-relaxed text-white/80">
+          <p class="font-bold text-gold flex items-center gap-2">
+            <ShieldCheck class="h-4 w-4" aria-hidden="true" />
+            <span>Engagement envers les petites structures</span>
+          </p>
+          <p>
+            Nos formules sont calibrées pour des budgets réalistes dès 39 900 FCFA, avec des sites
+            rapides sur connexion mobile et une prise de contact immédiate via WhatsApp ou appel.
+          </p>
+        </div>
+        <div class="pt-2">
+          <Button href="/offres" variant="outline-light" size="md">
+            <span>Découvrir nos formules</span>
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+        {workPrinciples.map((item) => (
+          <div class="rounded-xl border border-white/15 bg-navy-soft p-6" data-reveal>
+            <CheckCircle2 class="h-5 w-5 text-gold" aria-hidden="true" />
+            <h3 class="mt-3 font-display text-lg font-bold text-white">{item.step}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/75">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

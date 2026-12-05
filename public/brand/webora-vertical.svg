@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 410" role="img" aria-labelledby="title desc">
+  <title id="title">WEBORA — logo vertical</title>
+  <desc id="desc">Version verticale du logo WEBORA avec symbole W violet et pointe dorée.</desc>
+  <g transform="translate(130 22) scale(1.05)">
+    <path d="M12 15H32L49 78L67 15H88L106 78L124 15H146L116 128H94L77 69L59 128H38L12 15Z" fill="#5628DB"/>
+    <path d="M119 1H151L135 29Z" fill="#FFBD45"/>
+  </g>
+  <text x="210" y="260" text-anchor="middle" fill="#17142F" font-family="Manrope, Inter, Arial, sans-serif" font-size="67" font-weight="800" letter-spacing="-2.8">WEBORA</text>
+  <text x="210" y="303" text-anchor="middle" fill="#17142F" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500">Votre entreprise mérite</text>
+  <text x="210" y="330" text-anchor="middle" fill="#17142F" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500">d'être visible.</text>
+</svg>

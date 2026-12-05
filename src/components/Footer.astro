@@ -1,0 +1,191 @@
+---
+import Logo from './Logo.astro';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+import { getTranslations } from '../i18n/ui';
+import { SERVICES } from '../data/services';
+import { OFFERS } from '../data/offers';
+
+const t = getTranslations('fr');
+const currentYear = new Date().getFullYear();
+const whatsappHref = buildWhatsAppUrl('Bonjour WEBORA, je souhaite discuter de mon projet web.');
+const hasSocials = Boolean(
+  SITE_CONFIG.contact.socials.facebook ||
+    SITE_CONFIG.contact.socials.linkedin ||
+    SITE_CONFIG.contact.socials.instagram
+);
+---
+
+<footer class="bg-navy text-white border-t border-white/10">
+  <div class="container-editorial py-16 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Identité & présentation -->
+      <div class="lg:col-span-4 space-y-5">
+        <a href="/" class="inline-block" aria-label="WEBORA — Accueil">
+          <Logo variant="reverse" showTagline={true} />
+        </a>
+        <p class="max-w-sm text-sm leading-relaxed text-white/75">
+          {SITE_CONFIG.brand.positioning} Vous vous occupez de votre activité. Nous prenons en charge
+          la conception, la publication et le suivi de votre présence en ligne.
+        </p>
+        <div class="inline-flex items-center gap-2 border-t border-white/10 pt-4 text-xs font-medium text-white/65">
+          <span class="h-2 w-2 rounded-full bg-gold" aria-hidden="true"></span>
+          <span>{SITE_CONFIG.contact.cityRegion}</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="lg:col-span-2">
+        <h2 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-white/55">
+          {t.footer.navigationTitle}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {t.nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/80 hover:text-white transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Services clés -->
+      <div class="lg:col-span-3">
+        <h2 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-white/55">
+          {t.footer.servicesTitle}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {SERVICES.slice(0, 6).map((service) => (
+            <li>
+              <a
+                href={`/services/${service.slug}`}
+                class="text-white/80 hover:text-white transition-colors"
+              >
+                {service.title}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/services" class="text-gold hover:underline font-medium">
+              Tous les services →
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Offres & Contact -->
+      <div class="lg:col-span-3 space-y-8">
+        <div>
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-white/55">
+            {t.footer.offersTitle}
+          </h2>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            {OFFERS.map((offer) => (
+              <li>
+                <a
+                  href={`/offres#${offer.id}`}
+                  class="flex items-center justify-between text-white/80 hover:text-white transition-colors"
+                >
+                  <span>{offer.name}</span>
+                  <span class="text-xs text-white/60">{offer.priceFormatted}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-display text-xs font-bold uppercase tracking-[0.14em] text-white/55">
+            {t.footer.contactTitle}
+          </h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/80">
+            <li>
+              <a href="/contact" class="hover:text-white transition-colors">
+                Demander un accompagnement →
+              </a>
+            </li>
+            {SITE_CONFIG.contact.email && (
+              <li>
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  class="hover:text-white transition-colors"
+                >
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </li>
+            )}
+            {whatsappHref && (
+              <li>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-white transition-colors"
+                >
+                  WhatsApp {SITE_CONFIG.contact.whatsappDisplay || 'Direct'} ↗
+                </a>
+              </li>
+            )}
+          </ul>
+
+          {hasSocials && (
+            <div class="mt-4 flex flex-wrap gap-4 text-xs font-medium text-white/70">
+              {SITE_CONFIG.contact.socials.facebook && (
+                <a
+                  href={SITE_CONFIG.contact.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-white"
+                >
+                  Facebook
+                </a>
+              )}
+              {SITE_CONFIG.contact.socials.linkedin && (
+                <a
+                  href={SITE_CONFIG.contact.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-white"
+                >
+                  LinkedIn
+                </a>
+              )}
+              {SITE_CONFIG.contact.socials.instagram && (
+                <a
+                  href={SITE_CONFIG.contact.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-white"
+                >
+                  Instagram
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bas de page & liens légaux -->
+    <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
+      <p>© {currentYear} {t.footer.copyright}</p>
+      <ul class="flex flex-wrap gap-6">
+        <li>
+          <a href="/mentions-legales" class="hover:text-white transition-colors">
+            Mentions légales
+          </a>
+        </li>
+        <li>
+          <a href="/politique-confidentialite" class="hover:text-white transition-colors">
+            Politique de confidentialité
+          </a>
+        </li>
+        <li>
+          <a href="/conditions-generales" class="hover:text-white transition-colors">
+            Conditions générales
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

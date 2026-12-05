@@ -1,0 +1,475 @@
+---
+import { Send, MessageCircle, AlertCircle, CheckCircle2, Info, Copy } from 'lucide-astro';
+import { SITE_CONFIG, buildWhatsAppUrl, buildMailtoUrl } from '../config/site';
+import { SERVICES } from '../data/services';
+import { OFFERS } from '../data/offers';
+
+interface Props {
+  initialOffer?: string;
+  initialService?: string;
+}
+
+const { initialOffer = '', initialService = '' } = Astro.props;
+
+const formEndpoint = SITE_CONFIG.contact.formEndpoint;
+const hasWhatsapp = Boolean(SITE_CONFIG.contact.whatsappNumber);
+const hasEmail = Boolean(SITE_CONFIG.contact.email);
+const defaultWaUrl = buildWhatsAppUrl(
+  "Bonjour WEBORA, je souhaite vous présenter mon projet de site web."
+);
+const defaultMailUrl = buildMailtoUrl(
+  'Demande de projet WEBORA',
+  "Bonjour WEBORA,\n\nJe souhaite échanger à propos de la création de mon site web."
+);
+---
+
+<div
+  id="contact-form-root"
+  data-endpoint={formEndpoint}
+  data-whatsapp={SITE_CONFIG.contact.whatsappNumber}
+  data-email={SITE_CONFIG.contact.email}
+  class="rounded-xl border border-border bg-white p-6 sm:p-8 lg:p-10"
+>
+  <div class="mb-7 border-b border-border pb-6">
+    <h2 class="font-display text-2xl font-extrabold text-navy">
+      Décrivez votre projet
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      Remplissez ce formulaire avec les éléments essentiels de votre activité. Aucun jargon technique
+      n’est demandé : expliquez simplement votre besoin avec vos mots.
+    </p>
+  </div>
+
+  <form id="webora-project-form" novalidate class="space-y-6">
+    <!-- Champ anti-spam discret (honeypot) -->
+    <div class="hidden" aria-hidden="true">
+      <label for="website_trap">Ne pas remplir</label>
+      <input id="website_trap" name="website_trap" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="fullName" class="block text-sm font-semibold text-navy">
+          Nom complet <span class="text-purple">*</span>
+        </label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          required
+          minlength="2"
+          autocomplete="name"
+          placeholder="Ex. Aminata Mbarga"
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy placeholder:text-subtle/70 focus:border-purple focus:outline-none"
+        />
+        <p class="field-error mt-1.5 hidden text-xs font-medium text-red-700" data-error-for="fullName"></p>
+      </div>
+
+      <div>
+        <label for="companyName" class="block text-sm font-semibold text-navy">
+          Nom de l’entreprise <span class="text-purple">*</span>
+        </label>
+        <input
+          id="companyName"
+          name="companyName"
+          type="text"
+          required
+          minlength="2"
+          autocomplete="organization"
+          placeholder="Ex. Atelier Kora / Résidence Horizon"
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy placeholder:text-subtle/70 focus:border-purple focus:outline-none"
+        />
+        <p class="field-error mt-1.5 hidden text-xs font-medium text-red-700" data-error-for="companyName"></p>
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="email" class="block text-sm font-semibold text-navy">
+          Adresse e-mail <span class="text-purple">*</span>
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="nom@entreprise.com"
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy placeholder:text-subtle/70 focus:border-purple focus:outline-none"
+        />
+        <p class="field-error mt-1.5 hidden text-xs font-medium text-red-700" data-error-for="email"></p>
+      </div>
+
+      <div>
+        <label for="phone" class="block text-sm font-semibold text-navy">
+          Téléphone / WhatsApp <span class="text-purple">*</span>
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          required
+          minlength="7"
+          autocomplete="tel"
+          placeholder="Ex. +237 6XX XXX XXX"
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy placeholder:text-subtle/70 focus:border-purple focus:outline-none"
+        />
+        <p class="field-error mt-1.5 hidden text-xs font-medium text-red-700" data-error-for="phone"></p>
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="sector" class="block text-sm font-semibold text-navy">
+          Secteur d’activité <span class="text-purple">*</span>
+        </label>
+        <select
+          id="sector"
+          name="sector"
+          required
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy focus:border-purple focus:outline-none"
+        >
+          <option value="">Sélectionnez votre secteur</option>
+          <option value="Petite ou moyenne entreprise">Petite ou moyenne entreprise</option>
+          <option value="Boutique ou commerce">Boutique ou commerce</option>
+          <option value="Restaurant ou établissement alimentaire">Restaurant ou établissement alimentaire</option>
+          <option value="Hôtel ou maison d'hôtes">Hôtel ou maison d’hôtes</option>
+          <option value="Entrepreneur indépendant">Entrepreneur indépendant</option>
+          <option value="Prestataire de services">Prestataire de services</option>
+          <option value="Construction et maintenance">Construction et maintenance</option>
+          <option value="Marque de produits / e-commerce">Marque de produits / commerce en ligne</option>
+          <option value="Organisation ou professionnel">Organisation ou professionnel</option>
+        </select>
+        <p class="field-error mt-1.5 hidden text-xs font-medium text-red-700" data-error-for="sector"></p>
+      </div>
+
+      <div>
+        <label for="service" class="block text-sm font-semibold text-navy">
+          Service recherché <span class="text-purple">*</span>
+        </label>
+        <select
+          id="service"
+          name="service"
+          required
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy focus:border-purple focus:outline-none"
+        >
+          <option value="">Choisissez un service principal</option>
+          {SERVICES.map((srv) => (
+            <option value={srv.title} selected={initialService === srv.slug}>
+              {srv.title}
+            </option>
+          ))}
+        </select>
+        <p class="field-error mt-1.5 hidden text-xs font-medium text-red-700" data-error-for="service"></p>
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="offer" class="block text-sm font-semibold text-navy">
+          Formule envisagée
+        </label>
+        <select
+          id="offer"
+          name="offer"
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy focus:border-purple focus:outline-none"
+        >
+          <option value="À définir ensemble">Je souhaite être conseillé</option>
+          {OFFERS.map((off) => (
+            <option value={`${off.name} (${off.priceFormatted})`} selected={initialOffer === off.id}>
+              {off.name} — {off.priceFormatted}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="budget" class="block text-sm font-semibold text-navy">
+          Budget approximatif
+        </label>
+        <select
+          id="budget"
+          name="budget"
+          class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy focus:border-purple focus:outline-none"
+        >
+          <option value="Non précisé">Sélectionner une fourchette (optionnel)</option>
+          <option value="Autour de 40 000 FCFA (START)">Autour de 40 000 FCFA (START)</option>
+          <option value="Autour de 70 000 FCFA (BUSINESS)">Autour de 70 000 FCFA (BUSINESS)</option>
+          <option value="Autour de 120 000 FCFA (PREMIUM)">Autour de 120 000 FCFA (PREMIUM)</option>
+          <option value="Plus de 120 000 FCFA (avec options sur devis)">Plus de 120 000 FCFA (avec options)</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="projectDescription" class="block text-sm font-semibold text-navy">
+        Description du projet <span class="text-purple">*</span>
+      </label>
+      <textarea
+        id="projectDescription"
+        name="projectDescription"
+        rows="5"
+        required
+        minlength="20"
+        placeholder="Expliquez brièvement votre activité, ce que vous souhaitez montrer sur le site et vos délais souhaités..."
+        class="mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-navy placeholder:text-subtle/70 focus:border-purple focus:outline-none"
+      ></textarea>
+      <p class="field-error mt-1.5 hidden text-xs font-medium text-red-700" data-error-for="projectDescription"></p>
+    </div>
+
+    <!-- Zone de retour d'état réelle et honnête -->
+    <div id="form-status-area" role="status" aria-live="polite" class="hidden rounded-xl border p-4 text-sm"></div>
+
+    <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+      <button
+        id="form-submit-btn"
+        type="submit"
+        class="inline-flex items-center justify-center gap-2.5 rounded-lg bg-purple px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-purple-dark cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+      >
+        <Send class="h-4 w-4" aria-hidden="true" />
+        <span id="form-submit-label">Valider et envoyer ma demande</span>
+      </button>
+
+      {hasWhatsapp && defaultWaUrl ? (
+        <a
+          href={defaultWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-5 py-3.5 text-sm font-semibold text-navy transition-colors hover:border-navy"
+        >
+          <MessageCircle class="h-4 w-4 text-purple" aria-hidden="true" />
+          <span>Discuter sur WhatsApp</span>
+        </a>
+      ) : hasEmail && defaultMailUrl ? (
+        <a
+          href={defaultMailUrl}
+          class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-5 py-3.5 text-sm font-semibold text-navy transition-colors hover:border-navy"
+        >
+          <span>Écrire par e-mail</span>
+        </a>
+      ) : (
+        <span class="text-xs text-subtle">
+          Réponse assurée par téléphone, WhatsApp ou e-mail selon votre préférence.
+        </span>
+      )}
+    </div>
+  </form>
+</div>
+
+<script>
+  const initContactForm = () => {
+    const root = document.getElementById('contact-form-root');
+    const form = document.getElementById('webora-project-form') as HTMLFormElement | null;
+    const statusArea = document.getElementById('form-status-area');
+    const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
+    const submitLabel = document.getElementById('form-submit-label');
+
+    if (!root || !form || !statusArea || !submitBtn || !submitLabel) return;
+
+    const endpoint = root.dataset.endpoint || '';
+    const whatsappNumber = root.dataset.whatsapp || '';
+    const contactEmail = root.dataset.email || '';
+
+    const validators: Record<string, (val: string) => string | null> = {
+      fullName: (v) => (v.trim().length >= 2 ? null : 'Veuillez indiquer votre nom complet (au moins 2 caractères).'),
+      companyName: (v) => (v.trim().length >= 2 ? null : "Veuillez indiquer le nom de votre entreprise ou activité."),
+      email: (v) =>
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+          ? null
+          : 'Veuillez saisir une adresse e-mail valide.',
+      phone: (v) =>
+        v.replace(/[^\d]/g, '').length >= 7
+          ? null
+          : 'Veuillez saisir un numéro de téléphone ou WhatsApp valide (au moins 7 chiffres).',
+      sector: (v) => (v.trim() !== '' ? null : 'Veuillez sélectionner votre secteur d’activité.'),
+      service: (v) => (v.trim() !== '' ? null : 'Veuillez sélectionner le service recherché.'),
+      projectDescription: (v) =>
+        v.trim().length >= 20
+          ? null
+          : 'Merci de décrire votre projet en au moins 20 caractères afin que nous puissions vous répondre utilement.',
+    };
+
+    const setFieldError = (fieldName: string, message: string | null) => {
+      const input = form.elements.namedItem(fieldName) as HTMLElement | null;
+      const errEl = form.querySelector(`[data-error-for="${fieldName}"]`);
+      if (input) {
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+        input.classList.toggle('border-red-600', Boolean(message));
+        input.classList.toggle('border-border', !message);
+      }
+      if (errEl) {
+        errEl.textContent = message || '';
+        errEl.classList.toggle('hidden', !message);
+      }
+    };
+
+    Object.keys(validators).forEach((name) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+      if (!el) return;
+      el.addEventListener('blur', () => {
+        setFieldError(name, validators[name](el.value));
+      });
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') {
+          setFieldError(name, validators[name](el.value));
+        }
+      });
+    });
+
+    const showStatus = (kind: 'error' | 'success' | 'info', html: string) => {
+      statusArea.classList.remove(
+        'hidden',
+        'border-red-200',
+        'bg-red-50',
+        'text-red-900',
+        'border-emerald-200',
+        'bg-emerald-50',
+        'text-emerald-950',
+        'border-purple/30',
+        'bg-lavender',
+        'text-navy'
+      );
+      if (kind === 'error') {
+        statusArea.classList.add('border-red-200', 'bg-red-50', 'text-red-900');
+      } else if (kind === 'success') {
+        statusArea.classList.add('border-emerald-200', 'bg-emerald-50', 'text-emerald-950');
+      } else {
+        statusArea.classList.add('border-purple/30', 'bg-lavender', 'text-navy');
+      }
+      statusArea.innerHTML = html;
+    };
+
+    const buildBriefText = (data: Record<string, string>) => {
+      return [
+        `Nouvelle demande de projet WEBORA`,
+        `Nom : ${data.fullName}`,
+        `Entreprise : ${data.companyName}`,
+        `E-mail : ${data.email}`,
+        `Téléphone / WhatsApp : ${data.phone}`,
+        `Secteur : ${data.sector}`,
+        `Service recherché : ${data.service}`,
+        `Formule envisagée : ${data.offer}`,
+        `Budget : ${data.budget}`,
+        `Description : ${data.projectDescription}`,
+      ].join('\n');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      // Anti-spam check
+      if ((formData.get('website_trap') as string)?.trim()) {
+        return;
+      }
+
+      const payload: Record<string, string> = {};
+      formData.forEach((value, key) => {
+        if (key !== 'website_trap') payload[key] = String(value);
+      });
+
+      let firstInvalid: HTMLElement | null = null;
+      let hasErrors = false;
+
+      for (const [field, check] of Object.entries(validators)) {
+        const msg = check(payload[field] || '');
+        setFieldError(field, msg);
+        if (msg) {
+          hasErrors = true;
+          if (!firstInvalid) {
+            firstInvalid = form.elements.namedItem(field) as HTMLElement | null;
+          }
+        }
+      }
+
+      if (hasErrors) {
+        showStatus(
+          'error',
+          '<strong>Certains champs demandent votre attention.</strong> Veuillez vérifier les indications affichées sous les champs concernés.'
+        );
+        firstInvalid?.focus();
+        return;
+      }
+
+      // Envoi réel uniquement si PUBLIC_FORM_ENDPOINT est configuré
+      if (endpoint) {
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Envoi en cours...';
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Erreur serveur (${response.status})`);
+          }
+
+          showStatus(
+            'success',
+            '<strong>Votre demande a bien été transmise à WEBORA.</strong> Nous étudions vos informations et vous répondons dans les meilleurs délais.'
+          );
+          form.reset();
+        } catch (err) {
+          showStatus(
+            'error',
+            "<strong>La transmission automatique n’a pas abouti.</strong> Vos données n'ont pas été envoyées. Vous pouvez réessayer ou utiliser un canal direct ci-dessous."
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Valider et envoyer ma demande';
+        }
+        return;
+      }
+
+      // Aucun endpoint backend configuré : ne jamais prétendre que les données ont été transmises
+      const briefText = buildBriefText(payload);
+      const waLink = whatsappNumber
+        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(briefText)}`
+        : '';
+      const mailLink = contactEmail
+        ? `mailto:${contactEmail}?subject=${encodeURIComponent(`Projet WEBORA — ${payload.companyName}`)}&body=${encodeURIComponent(briefText)}`
+        : '';
+
+      const actions: string[] = [];
+      if (waLink) {
+        actions.push(
+          `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg bg-purple px-4 py-2 text-xs font-semibold text-white hover:bg-purple-dark">Envoyer ce brief sur WhatsApp ↗</a>`
+        );
+      }
+      if (mailLink) {
+        actions.push(
+          `<a href="${mailLink}" class="inline-flex items-center justify-center rounded-lg border border-navy bg-white px-4 py-2 text-xs font-semibold text-navy hover:bg-surface">Ouvrir dans ma messagerie ↗</a>`
+        );
+      }
+      actions.push(
+        `<button type="button" id="copy-brief-btn" class="inline-flex items-center justify-center rounded-lg border border-border bg-white px-4 py-2 text-xs font-semibold text-navy hover:border-navy cursor-pointer">Copier le récapitulatif</button>`
+      );
+
+      showStatus(
+        'info',
+        `<div class="space-y-3">
+          <p><strong>Votre demande est validée et prête, mais n’a pas encore été transmise automatiquement</strong> car aucun service d’envoi serveur n’est encore relié sur cet environnement.</p>
+          <p class="text-xs text-muted">Vous pouvez copier le récapitulatif complet ci-dessous pour nous le transmettre directement :</p>
+          <div class="flex flex-wrap gap-2.5 pt-1">${actions.join('')}</div>
+        </div>`
+      );
+
+      const copyBtn = document.getElementById('copy-brief-btn');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(briefText);
+          copyBtn.textContent = 'Récapitulatif copié ✓';
+        } catch {
+          copyBtn.textContent = 'Copie manuelle requise';
+        }
+      });
+    });
+  };
+
+  initContactForm();
+</script>

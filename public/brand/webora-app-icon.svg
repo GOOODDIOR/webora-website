@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">WEBORA — icône</title>
+  <desc id="desc">Icône carrée violette avec le monogramme W blanc et son accent doré.</desc>
+  <rect width="256" height="256" rx="54" fill="#5628DB"/>
+  <g transform="translate(45 57) scale(1.05)">
+    <path d="M12 15H32L49 78L67 15H88L106 78L124 15H146L116 128H94L77 69L59 128H38L12 15Z" fill="#FFFFFF"/>
+    <path d="M119 1H151L135 29Z" fill="#FFBD45"/>
+  </g>
+</svg>

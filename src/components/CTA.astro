@@ -1,0 +1,72 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import Button from './Button.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  tone?: 'lavender' | 'navy';
+}
+
+const {
+  title = 'Votre prochaine étape commence ici.',
+  description = 'Parlons de votre activité et construisons ensemble votre présence sur Internet.',
+  primaryLabel = 'Démarrer mon projet',
+  primaryHref = '/contact',
+  secondaryLabel = 'Comparer les offres',
+  secondaryHref = '/offres',
+  tone = 'lavender',
+} = Astro.props;
+
+const isNavy = tone === 'navy';
+---
+
+<section
+  class:list={[
+    'py-20 lg:py-24',
+    isNavy ? 'bg-navy text-white' : 'bg-lavender text-navy border-y border-lavender-deep',
+  ]}
+>
+  <div class="container-editorial">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end" data-reveal>
+      <div class="lg:col-span-7 space-y-4">
+        <p class:list={['eyebrow', isNavy ? 'text-gold' : 'text-purple']}>
+          <span
+            class:list={['eyebrow-bar', isNavy ? '!bg-gold' : '']}
+            aria-hidden="true"
+          ></span>
+          <span>Accompagnement WEBORA</span>
+        </p>
+        <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]">
+          {title}
+        </h2>
+        <p
+          class:list={[
+            'max-w-xl text-base sm:text-lg leading-relaxed',
+            isNavy ? 'text-white/75' : 'text-muted',
+          ]}
+        >
+          {description}
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3.5">
+        <Button href={primaryHref} variant="primary" size="lg">
+          <span>{primaryLabel}</span>
+          <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+        </Button>
+        <Button
+          href={secondaryHref}
+          variant={isNavy ? 'outline-light' : 'ghost'}
+          size="lg"
+        >
+          {secondaryLabel}
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

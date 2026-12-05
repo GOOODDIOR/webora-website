@@ -1,0 +1,29 @@
+---
+import { Plus } from 'lucide-astro';
+import type { FaqItem } from '../data/faq';
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="divide-y divide-border border-y border-border">
+  {items.map((item, idx) => (
+    <details class="group py-5 px-3 -mx-3 rounded-lg transition-colors duration-200 hover:bg-surface/80" open={idx === 0}>
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-display text-base font-bold text-navy sm:text-lg group-hover:text-purple transition-colors [&::-webkit-details-marker]:hidden">
+        <span>{item.question}</span>
+        <span
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-white text-navy transition-all duration-250 group-hover:border-purple/50 group-open:rotate-45 group-open:border-purple group-open:bg-purple group-open:text-white"
+          aria-hidden="true"
+        >
+          <Plus class="h-4 w-4" />
+        </span>
+      </summary>
+      <div class="faq-body pt-3 pr-10 text-sm leading-relaxed text-muted sm:text-[0.96rem]">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>

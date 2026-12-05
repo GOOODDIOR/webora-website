@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Page introuvable | WEBORA"
+  description="La page demandée n'existe pas ou a été déplacée."
+  noindex={true}
+>
+  <section class="bg-white py-24 lg:py-32">
+    <div class="container-editorial max-w-2xl text-center space-y-6">
+      <p class="eyebrow justify-center text-purple">
+        <span class="eyebrow-bar" aria-hidden="true"></span>
+        <span>Erreur 404</span>
+      </p>
+      <h1 class="font-display text-4xl font-extrabold text-navy sm:text-5xl">
+        Cette page est introuvable.
+      </h1>
+      <p class="text-base leading-relaxed text-muted">
+        Le lien que vous avez suivi ne correspond à aucune page active. Vous pouvez revenir à
+        l’accueil ou consulter nos offres et services.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <Button href="/" variant="primary" size="md">
+          Retour à l’accueil
+        </Button>
+        <Button href="/services" variant="ghost" size="md">
+          Explorer nos services
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

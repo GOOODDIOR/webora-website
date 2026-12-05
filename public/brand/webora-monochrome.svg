@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
+  <title id="title">WEBORA — logo monochrome</title>
+  <desc id="desc">Version monochrome du logo WEBORA pour les usages en une seule couleur.</desc>
+  <g transform="translate(18 20) scale(0.92)" fill="#17142F">
+    <path d="M12 15H32L49 78L67 15H88L106 78L124 15H146L116 128H94L77 69L59 128H38L12 15Z"/>
+    <path d="M119 1H151L135 29Z"/>
+  </g>
+  <text x="190" y="93" fill="#17142F" font-family="Manrope, Inter, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-3.2">WEBORA</text>
+  <text x="194" y="137" fill="#17142F" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" letter-spacing="-0.35">Votre entreprise mérite d'être visible.</text>
+</svg>
